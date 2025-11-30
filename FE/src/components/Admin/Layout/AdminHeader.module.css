@@ -1,0 +1,93 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: #fff;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+}
+
+.trigger {
+  font-size: 20px;
+  padding: 0 24px;
+  cursor: pointer;
+  transition: color 0.3s;
+  height: 64px;
+}
+
+.trigger:hover {
+  color: #1890ff;
+  background: transparent;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+}
+
+.iconButton {
+  font-size: 18px;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.iconButton:hover {
+  background: #f0f0f0;
+}
+
+.userInfo {
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.userInfo:hover {
+  background: #f0f0f0;
+}
+
+.avatar {
+  background: #1890ff;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.userName {
+  font-size: 14px;
+  color: #262626;
+}
+
+.userRole {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .trigger {
+    padding: 0 16px;
+  }
+
+  .headerRight :global(.ant-space) {
+    gap: 8px !important;
+  }
+
+  .userDetails {
+    display: none;
+  }
+}

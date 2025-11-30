@@ -1,0 +1,302 @@
+.adminLayout {
+  min-height: 100vh;
+}
+
+/* Sider Styles */
+.sider {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  overflow: auto;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.sider::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sider::-webkit-scrollbar-track {
+  background: #001529;
+}
+
+.sider::-webkit-scrollbar-thumb {
+  background: #1890ff;
+  border-radius: 3px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 64px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 16px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.logoIcon {
+  font-size: 32px;
+  transition: transform 0.3s;
+}
+
+.logo:hover .logoIcon {
+  transform: scale(1.1);
+}
+
+.logoText {
+  color: #fff !important;
+  margin: 0 !important;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.menu {
+  border-right: none;
+}
+
+.menu :global(.ant-menu-item),
+.menu :global(.ant-menu-submenu-title) {
+  margin: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.menu :global(.ant-menu-item-selected) {
+  background: #1890ff !important;
+}
+
+.menu :global(.ant-menu-item:hover),
+.menu :global(.ant-menu-submenu-title:hover) {
+  background: rgba(24, 144, 255, 0.2) !important;
+}
+
+/* Main Layout */
+.mainLayout {
+  margin-left: 250px;
+  transition: margin-left 0.2s;
+}
+
+.adminLayout :global(.ant-layout-sider-collapsed) + .mainLayout {
+  margin-left: 80px;
+}
+
+/* Header Styles */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: #fff;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+}
+
+.trigger {
+  font-size: 20px;
+  padding: 0 24px;
+  cursor: pointer;
+  transition: color 0.3s;
+  height: 64px;
+}
+
+.trigger:hover {
+  color: #1890ff;
+  background: transparent;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+}
+
+.iconButton {
+  font-size: 18px;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.iconButton:hover {
+  background: #f0f0f0;
+}
+
+.userInfo {
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.userInfo:hover {
+  background: #f0f0f0;
+}
+
+.avatar {
+  background: #1890ff;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.userName {
+  font-size: 14px;
+  color: #262626;
+}
+
+.userRole {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* Content Styles */
+.content {
+  margin: 0;
+  padding: 0;
+  min-height: calc(100vh - 64px);
+  background: #f0f2f5;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .mainLayout {
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .trigger {
+    padding: 0 16px;
+  }
+
+  .headerRight :global(.ant-space) {
+    gap: 8px !important;
+  }
+
+  .logo {
+    margin: 8px;
+    padding: 8px;
+  }
+
+  .logoText {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .header {
+    padding: 0 12px;
+  }
+
+  .trigger {
+    padding: 0 12px;
+  }
+
+  .iconButton {
+    padding: 4px;
+  }
+
+  .userInfo {
+    padding: 4px 8px;
+  }
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.sider {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+  .header {
+    background: #141414;
+    border-bottom: 1px solid #303030;
+  }
+
+  .userName {
+    color: #fff;
+  }
+
+  .iconButton:hover {
+    background: #262626;
+  }
+
+  .userInfo:hover {
+    background: #262626;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .sider,
+  .header {
+    display: none;
+  }
+
+  .mainLayout {
+    margin-left: 0 !important;
+  }
+
+  .content {
+    padding: 0;
+  }
+}
+
+/* Custom Scrollbar for Content */
+.content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: #f0f2f5;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: #bfbfbf;
+  border-radius: 4px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: #8c8c8c;
+}

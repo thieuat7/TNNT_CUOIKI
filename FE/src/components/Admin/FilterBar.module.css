@@ -1,0 +1,28 @@
+.filterBar {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.filterBar :global(.ant-card-body) {
+  padding: 16px;
+}
+
+.filterLabel {
+  font-weight: 500;
+  color: #595959;
+}
+
+@media (max-width: 768px) {
+  .filterBar :global(.ant-space) {
+    width: 100%;
+  }
+
+  .filterBar :global(.ant-select),
+  .filterBar :global(.ant-picker) {
+    width: 100% !important;
+  }
+
+  .filterBar :global(.ant-btn) {
+    width: 100%;
+  }
+}

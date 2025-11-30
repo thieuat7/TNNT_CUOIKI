@@ -1,0 +1,241 @@
+.registerContainer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.registerContainer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.registerContent {
+    display: flex;
+    max-width: 1100px;
+    width: 100%;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+/* Branding Section */
+.brandingSection {
+    flex: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.brandingContent {
+    max-width: 400px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.logoIcon {
+    font-size: 48px;
+}
+
+.brandTitle {
+    color: #fff !important;
+    margin: 0 !important;
+}
+
+.brandDescription {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    display: block;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.featureItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.featureIcon {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+
+.featureText {
+    font-size: 16px;
+    color: #fff;
+}
+
+/* Form Section */
+.formSection {
+    flex: 1;
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    max-height: 100vh;
+}
+
+.registerCard {
+    width: 100%;
+    max-width: 450px;
+    border: none;
+    box-shadow: none;
+}
+
+.cardHeader {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.formTitle {
+    color: #2d3748 !important;
+    margin-bottom: 8px !important;
+}
+
+.formSubtitle {
+    color: #718096;
+    font-size: 15px;
+}
+
+.inputIcon {
+    color: #667eea;
+    font-size: 16px;
+}
+
+.inputField {
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    font-size: 15px;
+}
+
+.inputField:hover,
+.inputField:focus {
+    border-color: #667eea;
+}
+
+.termsLink {
+    color: #667eea;
+    font-weight: 500;
+}
+
+.termsLink:hover {
+    color: #764ba2;
+}
+
+.submitButton {
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    margin-top: 8px;
+}
+
+.submitButton:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.dividerText {
+    color: #a0aec0;
+    font-size: 13px;
+}
+
+.loginSection {
+    text-align: center;
+    padding-top: 8px;
+}
+
+.loginText {
+    color: #4a5568;
+    font-size: 15px;
+}
+
+.loginLink {
+    color: #667eea;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.loginLink:hover {
+    color: #764ba2;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .brandingSection {
+        display: none;
+    }
+
+    .formSection {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .registerContainer {
+        padding: 16px;
+    }
+
+    .registerContent {
+        border-radius: 16px;
+    }
+
+    .formSection {
+        padding: 30px 20px;
+    }
+
+    .cardHeader {
+        margin-bottom: 20px;
+    }
+
+    .formTitle {
+        font-size: 22px !important;
+    }
+
+    .inputField {
+        height: 44px;
+    }
+
+    .submitButton {
+        height: 44px;
+    }
+}

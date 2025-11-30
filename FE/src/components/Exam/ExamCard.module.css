@@ -1,0 +1,185 @@
+/* Card Container */
+.examCard {
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  height: 100%;
+  background: #ffffff;
+  padding: 20px;
+}
+
+.examCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.12);
+  border-color: #667eea;
+}
+
+/* Card Header */
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.subjectBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #f0f5ff;
+  border-radius: 12px;
+}
+
+.subjectIcon {
+  font-size: 18px;
+}
+
+.subjectText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+/* Title */
+.examTitle {
+  margin: 0 0 16px 0 !important;
+  font-weight: 600 !important;
+  color: #262626;
+  line-height: 1.4 !important;
+  min-height: 56px;
+  font-size: 17px !important;
+}
+
+.examCard:hover .examTitle {
+  color: #667eea;
+}
+
+/* Meta Section */
+.examMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.metaIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #667eea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+
+.metaContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metaLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metaValue {
+  font-size: 15px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.metaDivider {
+  width: 1px;
+  height: 36px;
+  background: #e8e8e8;
+  margin: 0 8px;
+}
+
+/* Start Button */
+.startBtn {
+  height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #667eea;
+  border: none;
+  transition: all 0.3s ease;
+  margin-bottom: 12px;
+}
+
+.startBtn:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+/* Card Footer */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.footerItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footerIcon {
+  font-size: 14px;
+  color: #52c41a;
+}
+
+.footerText {
+  font-size: 12px;
+}
+
+.footerDivider {
+  color: #d9d9d9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .examCard {
+    padding: 16px;
+  }
+
+  .examTitle {
+    font-size: 16px !important;
+    min-height: 50px;
+  }
+
+  .examMeta {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .metaDivider {
+    display: none;
+  }
+
+  .startBtn {
+    height: 44px;
+    font-size: 14px;
+  }
+}

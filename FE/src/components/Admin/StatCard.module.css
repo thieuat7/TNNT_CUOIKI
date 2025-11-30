@@ -1,0 +1,50 @@
+.statCard {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.statCard:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.statCard :global(.ant-statistic-title) {
+  font-size: 14px;
+  color: #8c8c8c;
+  margin-bottom: 8px;
+}
+
+.statCard :global(.ant-statistic-content) {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.trend {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.trendUp {
+  color: #52c41a;
+  font-weight: 500;
+}
+
+.trendDown {
+  color: #ff4d4f;
+  font-weight: 500;
+}
+
+.trendLabel {
+  color: #8c8c8c;
+}
+
+@media (max-width: 576px) {
+  .statCard :global(.ant-statistic-content) {
+    font-size: 24px;
+  }
+}

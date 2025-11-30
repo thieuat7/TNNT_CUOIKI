@@ -1,0 +1,253 @@
+.profileCard {
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: none;
+  overflow: hidden;
+  background: white;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profileHeader {
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.avatarSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.avatarWrapper {
+  position: relative;
+}
+
+.avatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 4px solid white;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+}
+
+.verifiedBadge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 28px;
+  height: 28px;
+  background: #52c41a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.4);
+}
+
+.userInfo {
+  flex: 1;
+}
+
+.userName {
+  margin: 0 0 8px 0 !important;
+  color: #1e293b !important;
+  font-weight: 700 !important;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infoIcon {
+  color: #667eea;
+  font-size: 14px;
+}
+
+.badgeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.rankBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rankIcon {
+  font-size: 18px;
+}
+
+.rankText {
+  font-weight: 700;
+  color: inherit;
+}
+
+.streakBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+}
+
+.statsSection {
+  padding: 20px 24px;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.statItem:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+/* Override Ant Design Statistic styles */
+.statItem :global(.ant-statistic-title) {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.statItem :global(.ant-statistic-content) {
+  font-size: 20px;
+  color: #1e293b;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .profileHeader {
+    flex-direction: column;
+  }
+
+  .badgeSection {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .profileCard {
+    border-radius: 16px;
+  }
+
+  .profileHeader {
+    padding: 20px;
+  }
+
+  .avatarSection {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  .userName {
+    font-size: 20px !important;
+  }
+
+  .statsSection {
+    padding: 16px 20px;
+  }
+
+  .statItem {
+    flex-direction: column;
+    text-align: center;
+    padding: 12px;
+  }
+
+  .statIcon {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .profileHeader {
+    padding: 16px;
+  }
+
+  .badgeSection {
+    flex-wrap: wrap;
+  }
+
+  .rankBadge {
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  .rankIcon {
+    font-size: 16px;
+  }
+
+  .streakBadge {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  .statsSection {
+    padding: 12px 16px;
+  }
+}

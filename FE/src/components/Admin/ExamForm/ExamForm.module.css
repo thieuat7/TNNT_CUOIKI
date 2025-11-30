@@ -1,0 +1,112 @@
+/* Form Container */
+.formCard {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+/* Section Titles */
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* Config Row (Grid Layout) */
+.configRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.configItem {
+  margin-bottom: 0 !important;
+}
+
+/* Switch Label */
+.switchLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Structure Rule Card */
+.ruleCard {
+  background: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.ruleCard:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-color: #1890ff;
+}
+
+/* Button Styles */
+.submitButton {
+  min-width: 120px;
+}
+
+.resetButton {
+  min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .configRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .sectionTitle {
+    font-size: 16px;
+  }
+}
+
+/* Loading State */
+.loadingOverlay {
+  position: relative;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Form Section Spacing */
+.formSection {
+  margin-bottom: 24px;
+}
+
+/* Custom Alert Styles */
+.infoAlert {
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+/* Advanced Structure Section */
+.structureList {
+  margin-top: 16px;
+}
+
+.addRuleButton {
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.addRuleButton:hover {
+  border-color: #1890ff;
+  color: #1890ff;
+}
+
+/* Example List */
+.exampleList {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.exampleList li {
+  color: #52c41a;
+}

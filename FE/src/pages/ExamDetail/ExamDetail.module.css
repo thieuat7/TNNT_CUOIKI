@@ -1,0 +1,296 @@
+/* --- TỔNG THỂ --- */
+.examContainer {
+  background-color: #f0f2f5; /* Nền xám nhạt */
+  min-height: 100vh;
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* --- HEADER CỐ ĐỊNH (STICKY) --- */
+
+/* *** ĐÃ SỬA *** */
+/* .examHeaderSticky giờ chỉ là thanh NỀN, dính 100% */
+.examHeaderSticky {
+  /* Đã XÓA: display, justify-content, align-items */
+  
+  /* *** ĐÃ SỬA: Bỏ padding ngang (24px) và chỉ giữ padding dọc *** */
+  padding: 12px 0; 
+  
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  /* Cố định */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+/* *** CLASS MỚI *** */
+/* .headerContentWrapper chứa NỘI DUNG của header
+ * Nó sẽ căn giữa và có padding khớp với nội dung bên dưới
+ */
+.headerContentWrapper {
+    /* Lấy lại các thuộc tính layout đã xóa từ .examHeaderSticky */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* Căn giữa nội dung và giới hạn chiều rộng */
+    width: 100%;
+    margin: 0 auto;
+    
+    /* * QUAN TRỌNG: 
+     * Thêm padding ngang để khớp với .mainContentArea (là 24px).
+     * Bạn có thể điều chỉnh max-width cho khớp với
+     * grid layout (ví dụ: <Row>) mà bạn đang dùng.
+     * 1366px hoặc 1200px là các giá trị phổ biến.
+     */
+    padding: 0 24px;
+    max-width: 1366px; 
+}
+
+
+.headerInfo {
+  /* Ngăn không cho tên bài thi quá dài */
+  max-width: 50%;
+}
+.headerIcon {
+  font-size: 28px;
+  color: #667eea;
+}
+
+.examTitle {
+  margin-bottom: 0 !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timerBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f7f7f7;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+}
+.timerBox svg {
+  font-size: 20px;
+}
+
+.submitButton {
+  box-shadow: 0 2px 4px rgba(255, 77, 79, 0.2);
+  font-weight: 600;
+}
+
+/* --- NỘI DUNG CHÍNH --- */
+.mainContentArea {
+  padding: 24px;
+    max-width: 1366px; 
+    margin: 0 auto; 
+}
+
+.questionCard {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.questionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.questionNumber {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 10px;
+}
+
+.questionContent {
+  font-size: 1.1rem; /* Cho chữ to rõ hơn */
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* Tùy chỉnh các lựa chọn (Radio) */
+.optionsGroup {
+  width: 100%;
+}
+
+.optionWrapper {
+  width: 100%;
+  border: 2px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Khi di chuột */
+.optionWrapper:hover {
+  border-color: #667eea;
+  background-color: #f4f5fd;
+}
+
+/* Khi được chọn */
+.selectedOption {
+  border-color: #667eea;
+  background-color: #f4f5fd;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* Bỏ viền mặc định của Antd khi focus */
+.optionItem :global(.ant-radio-inner) {
+  border-color: #b5b5b5;
+  transform: scale(1.1);
+}
+.optionItem :global(.ant-radio-inner::after) {
+  transform: scale(0.6);
+}
+
+.optionLabel {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #b5b5b5;
+  border-radius: 4px;
+  font-weight: 600;
+  background-color: #fff;
+  transition: all 0.2s;
+}
+.selectedOption .optionLabel {
+  border-color: #667eea;
+  background-color: #667eea;
+  color: #fff;
+}
+
+.optionText {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.shortcutKey {
+  font-size: 12px;
+  font-weight: 600;
+  color: #aaa;
+  background-color: #f5f5f5;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* Nút điều hướng (Câu trước/sau) */
+.navigationButtons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+.navButton {
+  min-width: 120px;
+  font-weight: 600;
+}
+
+
+/* --- SIDEBAR (PHẢI) --- */
+.sidebarSticky {
+  position: sticky;
+  top: 94px; /* 70px (header) + 24px (padding) */
+  /* Chỉ "dính" khi màn hình đủ lớn */
+}
+
+.navCard {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Phần tiến độ trên sidebar */
+.sidebarProgressSection {
+  margin-bottom: 16px;
+}
+.sidebarProgressSection svg {
+  color: #667eea;
+  margin-right: 8px;
+}
+
+/* Lưới câu hỏi */
+.questionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.questionButton {
+  width: 100%;
+  height: 40px;
+  font-weight: 600;
+  border: 2px solid #e0e0e0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Câu đã trả lời */
+.answered {
+  background-color: #f6ffed;
+  border-color: #b7eb8f;
+  color: #389e0d;
+}
+
+/* Câu hiện tại */
+.active {
+  border-color: #667eea;
+  background-color: #f4f5fd;
+  color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.checkIcon {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 10px;
+  color: #52c41a;
+}
+
+/* Chú thích */
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legendBox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 4px;
+}
+.currentBox {
+  border-color: #667eea;
+  background-color: #f4f5fd;
+}
+.answeredBox {
+  background-color: #f6ffed;
+  border-color: #b7eb8f;
+}
+.unansweredBox {
+  background-color: #fff;
+  border-color: #e0e0e0;
+}

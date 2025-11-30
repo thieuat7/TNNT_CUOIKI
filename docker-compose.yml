@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  # 1. Database: Tự động nạp file SQL
+  db:
+    image: mysql:8.0
+    container_name: quiz_db
+    restart: always
+    env_file: .env
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # 👇 Dòng này sẽ nạp toàn bộ dữ liệu của bạn khi khởi tạo
+      - ./db/database.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - quiz_network
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # 2. Backend: Chỉ chạy code, KHÔNG chạy migrate
+  backend:
+    build:
+      context: ./BE
+      dockerfile: Dockerfile
+    container_name: quiz_backend
+    restart: always
+    env_file: .env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./BE:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - quiz_network
+    # 👇 CHỈ CÓ LỆNH CHẠY SERVER, KHÔNG CÓ MIGRATE
+    command: >
+      sh -c "python manage.py collectstatic --noinput &&
+             python -m gunicorn --bind 0.0.0.0:8000 --workers 2 --timeout 120 backend.wsgi:application"
+
+  # 3. Frontend
+  frontend:
+    build:
+      context: ./FE
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: quiz_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - quiz_network
+
+volumes:
+  mysql_data:
+  static_volume:
+  media_volume:
+
+networks:
+  quiz_network:
+    driver: bridge

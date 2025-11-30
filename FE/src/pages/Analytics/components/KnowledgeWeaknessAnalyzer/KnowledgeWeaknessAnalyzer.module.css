@@ -1,0 +1,44 @@
+/* src/pages/Analytics/components/KnowledgeWeaknessAnalyzer.module.css */
+
+.filterBar {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.reportContainer {
+  min-height: 250px;
+  padding-top: 16px;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+}
+
+/* Class mới: Header tóm tắt */
+.summaryHeader {
+  margin-bottom: 16px;
+}
+
+/* Class mới: Định dạng cho danh sách */
+.reportList {
+  /* Giới hạn chiều cao và thêm cuộn nếu danh sách quá dài */
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 0 16px;
+}
+
+/* Bỏ style này vì không còn dùng */
+/*
+.recommendationBox {
+  background: #f6f6f6;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+*/

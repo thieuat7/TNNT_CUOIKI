@@ -1,0 +1,134 @@
+.aboutContainer {
+    min-height: 100vh;
+    background: #f5f7fa;
+}
+
+.heroSection {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.heroContent {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.heroTitle {
+    color: #fff !important;
+    font-size: 48px !important;
+    margin-bottom: 16px !important;
+}
+
+.heroDescription {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 20px !important;
+}
+
+.contentWrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+.section {
+    margin-bottom: 80px;
+}
+
+.sectionTitle {
+    text-align: center;
+    margin-bottom: 40px !important;
+    color: #2d3748 !important;
+}
+
+.introCard,
+.timelineCard,
+.teamCard {
+    border-radius: 16px !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+    border: none !important;
+}
+
+.paragraph {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+    color: #4a5568 !important;
+    margin-bottom: 16px !important;
+}
+
+.featureCard {
+    text-align: center;
+    border-radius: 16px !important;
+    border: none !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.featureCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+.featureIcon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.featureCard h4 {
+    margin: 12px 0 !important;
+}
+
+.missionList {
+    width: 100%;
+}
+
+.missionItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.missionIcon {
+    color: #faad14;
+    font-size: 20px;
+}
+
+.statsCard {
+    border-radius: 16px !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border: none !important;
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3) !important;
+}
+
+.statItem {
+    text-align: center;
+    padding: 20px;
+}
+
+.statNumber {
+    color: #fff !important;
+    margin-bottom: 8px !important;
+}
+
+.statsCard .ant-typography {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+@media (max-width: 768px) {
+    .heroSection {
+        padding: 60px 20px;
+    }
+
+    .heroTitle {
+        font-size: 32px !important;
+    }
+
+    .contentWrapper {
+        padding: 40px 20px;
+    }
+
+    .section {
+        margin-bottom: 60px;
+    }
+}

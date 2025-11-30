@@ -1,0 +1,61 @@
+.filterSection {
+    max-width: 1400px;
+    margin: 0 auto 32px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.searchInput {
+    border-radius: 12px !important;
+    border: 2px solid #e2e8f0 !important;
+    transition: all 0.3s ease !important;
+}
+
+.searchInput:hover,
+.searchInput:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+.filterControls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.filterIcon {
+    color: #667eea;
+    font-size: 20px;
+}
+
+.sortSelect {
+    flex: 1;
+    border-radius: 12px !important;
+}
+
+.sortSelect :global(.ant-select-selector) {
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+.sortSelect:hover :global(.ant-select-selector),
+.sortSelect :global(.ant-select-focused .ant-select-selector) {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+@media (max-width: 768px) {
+    .filterSection {
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filterSection {
+        padding: 12px;
+    }
+}

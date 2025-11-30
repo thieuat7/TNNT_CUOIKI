@@ -1,0 +1,40 @@
+/* Grid Container Wrapper */
+.gridContainer {
+  padding: 0 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+  scroll-behavior: smooth;
+
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .gridContainer {
+    max-width: 1400px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .gridContainer {
+    padding: 0 20px;
+    max-width: 1200px;
+  }
+}
+
+@media (max-width: 992px) {
+  .gridContainer {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gridContainer {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .gridContainer {
+    padding: 0 12px;
+  }
+}

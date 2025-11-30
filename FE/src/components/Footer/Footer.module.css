@@ -1,0 +1,205 @@
+/* Tệp: src/components/Footer/Footer.module.css */
+
+.footer {
+    text-align: center;
+    background-color: #f0f2f5; /* Màu nền xám nhạt */
+    color: #888;
+    border-top: 1px solid #e8e8e8;
+    padding: 16px 0; /* Giảm padding mặc định */
+}
+
+.modernFooter {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 60px 0 20px;
+    margin-top: 60px;
+}
+
+.footerContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.footerContent {
+    margin-bottom: 40px;
+}
+
+.footerSection {
+    display: flex;
+    flex-direction: column;
+}
+
+.sectionTitle {
+    color: #fff !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin-bottom: 20px !important;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.sectionTitle::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+}
+
+.aboutText {
+    color: rgba(255, 255, 255, 0.7) !important;
+    line-height: 1.8;
+    margin-bottom: 20px !important;
+}
+
+/* Social Icons */
+.socialIcons {
+    display: flex;
+    gap: 12px;
+}
+
+.socialLink {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.socialLink:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+/* Link List */
+.linkList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.linkList li {
+    margin-bottom: 12px;
+}
+
+.linkList a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+}
+
+.linkList a::before {
+    content: '→';
+    margin-right: 8px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.linkList a:hover {
+    color: #fff;
+    padding-left: 20px;
+}
+
+.linkList a:hover::before {
+    opacity: 1;
+    margin-right: 8px;
+}
+
+/* Contact Info */
+.contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contactItem {
+    color: rgba(255, 255, 255, 0.7) !important;
+    display: flex;
+    align-items: center;
+    line-height: 1.6;
+}
+
+.contactItem a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contactItem a:hover {
+    color: #fff;
+}
+
+.contactIcon {
+    margin-right: 12px;
+    font-size: 16px;
+    color: #667eea;
+}
+
+/* Divider */
+.divider {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    margin: 40px 0 20px !important;
+}
+
+/* Bottom Bar */
+.footerBottom {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modernFooter {
+        padding: 40px 0 20px;
+    }
+
+    .footerContainer {
+        padding: 0 20px;
+    }
+
+    .footerContent {
+        margin-bottom: 20px;
+    }
+
+    .footerSection {
+        text-align: center;
+    }
+
+    .sectionTitle::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .socialIcons {
+        justify-content: center;
+    }
+
+    .linkList {
+        text-align: center;
+    }
+
+    .contactInfo {
+        align-items: center;
+    }
+
+    .contactItem {
+        justify-content: center;
+    }
+}

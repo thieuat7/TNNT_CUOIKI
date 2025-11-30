@@ -1,0 +1,91 @@
+/* Nền chung cho trang */
+.profilePageContainer {
+    padding: 24px;
+    background-color: #f0f2f5; /* Nền xám nhạt */
+    min-height: calc(100vh - 64px); /* (100vh - chiều cao header) */
+}
+
+/* Loading */
+.profileLoading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* --- CỘT TRÁI (USER CARD) --- */
+.userCard {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Đảm bảo nội dung không tràn ra ngoài bo góc */
+}
+
+.userCardHeader {
+    text-align: center;
+    padding-top: 24px; /* Tăng nhẹ padding để thoáng hơn */
+    padding-bottom: 8px;
+}
+
+.profileAvatar {
+    margin-bottom: 16px;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #f0f2f5; /* Thêm màu nền dự phòng nếu ảnh lỗi */
+}
+
+.profileName {
+    margin-bottom: 4px !important;
+    color: #262626; /* Màu chữ đậm hơn chút cho tên */
+}
+
+.userCardInfo {
+    padding: 0 24px; /* Căn lề rộng hơn chút cho phần info */
+    text-align: center; /* Căn giữa email vì giờ chỉ còn 1 dòng */
+}
+
+.infoIcon {
+    color: #1890ff; /* Đổi sang màu xanh chủ đạo của Antd hoặc giữ màu cũ */
+    font-size: 16px;
+    margin-right: 8px;
+}
+
+/* --- CỘT PHẢI (SETTINGS CARD) --- */
+.settingsCard {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    min-height: 100%; /* Đảm bảo chiều cao tương xứng nếu cột trái dài ra */
+}
+
+/* Tùy chỉnh Tab Pane của Ant Design */
+/* Sử dụng :global để override style của Antd trong CSS Module */
+.settingsCard :global(.ant-tabs-nav) {
+    margin-bottom: 24px !important;
+    padding: 0 24px; /* Padding cho thanh tab */
+}
+
+.settingsCard :global(.ant-tabs-content-holder) {
+    padding: 0 24px 24px 24px; /* Padding cho nội dung tab */
+}
+
+/* Tùy chỉnh Descriptions (Bảng thông tin) */
+.settingsCard :global(.ant-descriptions-item-label) {
+    font-weight: 600;
+    width: 160px; /* Cố định chiều rộng label để thẳng hàng */
+    background-color: #fafafa; /* Màu nền nhẹ cho cột tiêu đề */
+}
+
+.settingsCard :global(.ant-descriptions-view) {
+    border-radius: 6px; /* Bo góc cho bảng thông tin */
+    overflow: hidden;
+}
+
+/* Responsive: Trên màn hình nhỏ, giảm padding */
+@media (max-width: 576px) {
+    .profilePageContainer {
+        padding: 12px;
+    }
+    
+    .settingsCard :global(.ant-descriptions-item-label) {
+        width: 120px; /* Thu nhỏ label trên mobile */
+    }
+}

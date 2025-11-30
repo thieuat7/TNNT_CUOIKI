@@ -1,0 +1,137 @@
+.adminLayout {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.adminHeader {
+  background: #fff;
+  padding: 0 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.headerTitle {
+  margin: 0;
+  color: #1890ff;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.adminContent {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Statistics and Metrics Rows */
+.statsRow,
+.metricsRow {
+  margin-bottom: 24px;
+}
+
+/* Data Tabs */
+.dataTabs {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dataTabs :global(.ant-tabs-nav) {
+  margin-bottom: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .headerContent {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .adminContent {
+    padding: 16px;
+  }
+
+  .statsRow,
+  .metricsRow {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .adminHeader {
+    padding: 0 16px;
+  }
+
+  .headerTitle {
+    font-size: 20px;
+  }
+
+  .dataTabs {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .adminContent {
+    padding: 12px;
+  }
+
+  .headerContent :global(.ant-space) {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .headerContent :global(.ant-btn) {
+    width: 100%;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.statsRow,
+.metricsRow,
+.dataTabs {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Print Styles */
+@media print {
+  .adminHeader {
+    display: none;
+  }
+
+  .adminContent {
+    padding: 0;
+  }
+
+  .dataTabs {
+    box-shadow: none;
+  }
+
+  .dataTabs :global(.ant-tabs-nav) {
+    display: none;
+  }
+}

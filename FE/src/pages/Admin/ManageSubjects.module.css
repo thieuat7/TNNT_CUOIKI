@@ -1,0 +1,114 @@
+.container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #262626;
+}
+
+.header button {
+  width: 100%;
+}
+
+.statsRow {
+  margin-bottom: 24px;
+}
+
+.statsRow :global(.ant-card) {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.treeCard {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  height: 600px;
+  overflow-y: auto;
+}
+
+.tree {
+  padding: 16px 0;
+}
+
+.tree :global(.ant-tree-node-content-wrapper) {
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.tree :global(.ant-tree-node-content-wrapper:hover) {
+  background: #f0f0f0;
+}
+
+.tableCard {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tableCard :global(.ant-card-body) {
+  padding: 16px;
+}
+
+.tableCard :global(.ant-tabs-nav) {
+  margin-bottom: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .treeCard {
+    height: auto;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 12px;
+  }
+
+  .statsRow {
+    margin-bottom: 16px;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container > * {
+  animation: fadeIn 0.5s ease-out;
+}

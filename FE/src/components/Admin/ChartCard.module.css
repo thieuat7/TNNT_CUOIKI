@@ -1,0 +1,27 @@
+.chartCard {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  height: 100%;
+}
+
+.chartCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.chartCard :global(.ant-card-head-title) {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.chartContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .chartContainer {
+    height: 250px !important;
+  }
+}
