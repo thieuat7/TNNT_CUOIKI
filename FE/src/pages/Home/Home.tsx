@@ -1,4 +1,3 @@
-// src/pages/Home/Home.tsx
 import React, { useState, useEffect } from 'react';
 import { 
     Card, 
@@ -7,9 +6,10 @@ import {
     Button, 
     Typography, 
     Space, 
-    Statistic, 
     Input,
-    Tabs
+    Tabs,
+    Tag,
+    Statistic
 } from 'antd';
 import { 
     FileTextOutlined, 
@@ -17,9 +17,7 @@ import {
     RightOutlined,
     SearchOutlined,
     BookOutlined,
-    FireOutlined,
     RocketOutlined,
-    StarOutlined
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
@@ -81,35 +79,54 @@ const Home: React.FC = () => {
 
     return (
         <div className={styles.homeContainer}>
+            {/* Background Decor Elements */}
+            <div className={styles.bgShape1}></div>
+            <div className={styles.bgShape2}></div>
+
             {/* Hero Section */}
             <section className={styles.heroSection}>
                 <div className={styles.heroContent}>
+                    <Tag color="cyan" className={styles.heroBadge}>✨ Nền tảng ôn thi số 1</Tag>
                     <Title level={1} className={styles.heroTitle}>
-                        Nền tảng thi trực tuyến
+                        Chinh phục tri thức
                         <br />
-                        <span className={styles.highlightText}>Thông minh & Hiện đại</span>
+                        <span className={styles.highlightText}>Vươn tới tương lai</span>
                     </Title>
                     <Paragraph className={styles.heroDescription}>
-                        Hệ thống thi trực tuyến với đề thi chất lượng cao,
-                        giúp bạn rèn luyện kỹ năng và đạt kết quả tốt nhất.
+                        Hệ thống thi trắc nghiệm trực tuyến thông minh, giúp bạn rèn luyện kỹ năng, 
+                        thử sức với hàng ngàn đề thi và nhận kết quả phân tích chi tiết ngay lập tức.
                     </Paragraph>
-                    <Space size="large" className={styles.heroButtons}>
+                    
+                    <div className={styles.searchWrapper}>
+                         <Search
+                            placeholder="Bạn muốn ôn thi môn gì hôm nay?"
+                            allowClear
+                            enterButton={<Button type="primary" icon={<SearchOutlined />}>Tìm kiếm</Button>}
+                            size="large"
+                            onSearch={handleSearch}
+                            onChange={(e) => handleSearch(e.target.value)}
+                            className={styles.mainSearch}
+                        />
+                    </div>
+
+                    <Space size="middle" className={styles.heroButtons}>
+                        {!isAuthenticated && (
+                             <Button 
+                                type="primary" 
+                                size="large" 
+                                className={styles.primaryBtn}
+                                onClick={() => navigate('/login')}
+                            >
+                                Bắt đầu ngay
+                            </Button>
+                        )}
                         <Button 
-                            type="primary" 
                             size="large" 
-                            icon={<RocketOutlined />}
-                            onClick={() => navigate(isAuthenticated ? '/exams' : '/login')}
-                            className={styles.primaryBtn}
-                        >
-                            {isAuthenticated ? 'Bắt đầu thi' : 'Đăng nhập ngay'}
-                        </Button>
-                        <Button 
-                            size="large" 
+                            className={styles.secondaryBtn}
                             icon={<BookOutlined />}
                             onClick={() => navigate('/exams')}
-                            className={styles.secondaryBtn}
                         >
-                            Xem đề thi
+                            Khám phá đề thi
                         </Button>
                     </Space>
                 </div>
@@ -121,13 +138,13 @@ const Home: React.FC = () => {
                     <Col xs={24} sm={12} lg={8}>
                         <Card className={styles.statCard} bordered={false}>
                             <div className={styles.statCardContent}>
-                                <div className={styles.statIcon} style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
+                                <div className={`${styles.statIcon} ${styles.primary}`}>
                                     <FileTextOutlined />
                                 </div>
                                 <Statistic
                                     title="Đề thi có sẵn"
                                     value={totalExams}
-                                    valueStyle={{ color: '#667eea', fontWeight: 'bold' }}
+                                    valueStyle={{ color: '#059669', fontWeight: 'bold' }}
                                 />
                             </div>
                         </Card>
@@ -135,13 +152,13 @@ const Home: React.FC = () => {
                     <Col xs={24} sm={12} lg={8}>
                         <Card className={styles.statCard} bordered={false}>
                             <div className={styles.statCardContent}>
-                                <div className={styles.statIcon} style={{ background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' }}>
+                                <div className={`${styles.statIcon} ${styles.success}`}>
                                     <BookOutlined />
                                 </div>
                                 <Statistic
                                     title="Tổng câu hỏi"
                                     value={totalQuestions}
-                                    valueStyle={{ color: '#f093fb', fontWeight: 'bold' }}
+                                    valueStyle={{ color: '#0891b2', fontWeight: 'bold' }}
                                 />
                             </div>
                         </Card>
@@ -149,13 +166,13 @@ const Home: React.FC = () => {
                     <Col xs={24} sm={12} lg={8}>
                         <Card className={styles.statCard} bordered={false}>
                             <div className={styles.statCardContent}>
-                                <div className={styles.statIcon} style={{ background: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' }}>
+                                <div className={`${styles.statIcon} ${styles.warning}`}>
                                     <TrophyOutlined />
                                 </div>
                                 <Statistic
                                     title={isAuthenticated ? 'Chào mừng' : 'Đăng nhập'}
                                     value={isAuthenticated ? currentUser?.fullName || 'User' : 'Khách'}
-                                    valueStyle={{ color: '#43e97b', fontWeight: 'bold', fontSize: '18px' }}
+                                    valueStyle={{ color: '#64748b', fontWeight: 'bold', fontSize: '18px' }}
                                 />
                             </div>
                         </Card>
@@ -165,34 +182,44 @@ const Home: React.FC = () => {
 
             {/* Features Section */}
             <section className={styles.featuresSection}>
-                <Title level={2} className={styles.sectionTitle}>
-                    Tính năng nổi bật
-                </Title>
-                <Row gutter={[24, 24]}>
+                <div className={styles.sectionHeaderCentered}>
+                    <Title level={2}>Tại sao chọn chúng tôi?</Title>
+                    <div className={styles.titleUnderline}></div>
+                </div>
+                <Row gutter={[32, 32]}>
                     <Col xs={24} md={8}>
-                        <Card className={styles.featureCard} hoverable>
-                            <div className={styles.featureIcon}>🎯</div>
+                        <Card className={styles.featureCard} bordered={false}>
+                            <div className={styles.featureIconWrapper}>
+                                <div className={styles.featureIcon}>🎯</div>
+                                <div className={styles.blob}></div>
+                            </div>
                             <Title level={4}>Đề thi đa dạng</Title>
                             <Paragraph type="secondary">
-                                Nhiều đề thi chất lượng theo từng môn học và cấp độ
+                                Ngân hàng đề thi phong phú, bao phủ nhiều môn học và cấp độ từ cơ bản đến nâng cao.
                             </Paragraph>
                         </Card>
                     </Col>
                     <Col xs={24} md={8}>
-                        <Card className={styles.featureCard} hoverable>
-                            <div className={styles.featureIcon}>📊</div>
-                            <Title level={4}>Kết quả chi tiết</Title>
+                        <Card className={styles.featureCard} bordered={false}>
+                            <div className={styles.featureIconWrapper}>
+                                <div className={styles.featureIcon}>📊</div>
+                                <div className={styles.blob} style={{background: '#e0f2fe'}}></div>
+                            </div>
+                            <Title level={4}>Phân tích chi tiết</Title>
                             <Paragraph type="secondary">
-                                Xem điểm số và phân tích câu trả lời ngay sau khi hoàn thành
+                                Hệ thống tự động chấm điểm và phân tích điểm mạnh, điểm yếu giúp bạn cải thiện kiến thức.
                             </Paragraph>
                         </Card>
                     </Col>
                     <Col xs={24} md={8}>
-                        <Card className={styles.featureCard} hoverable>
-                            <div className={styles.featureIcon}>⚡</div>
-                            <Title level={4}>Giao diện thân thiện</Title>
+                        <Card className={styles.featureCard} bordered={false}>
+                            <div className={styles.featureIconWrapper}>
+                                <div className={styles.featureIcon}>⚡</div>
+                                <div className={styles.blob} style={{background: '#fef3c7'}}></div>
+                            </div>
+                            <Title level={4}>Giao diện hiện đại</Title>
                             <Paragraph type="secondary">
-                                Trải nghiệm thi cử mượt mà và dễ sử dụng
+                                Tối ưu hóa trải nghiệm người dùng trên mọi thiết bị, giúp việc ôn thi trở nên thú vị hơn.
                             </Paragraph>
                         </Card>
                     </Col>
@@ -201,76 +228,45 @@ const Home: React.FC = () => {
 
             {/* Exams Section */}
             <section className={styles.examsSection}>
-                <div className={styles.sectionHeader}>
+                <div className={styles.examHeaderRow}>
                     <div>
                         <Title level={2} className={styles.sectionTitle}>
-                            <BookOutlined /> Đề thi
+                            Đề thi nổi bật
                         </Title>
                         <Paragraph type="secondary">
-                            Danh sách các đề thi có sẵn
+                            Lựa chọn đề thi phù hợp với nhu cầu của bạn
                         </Paragraph>
                     </div>
-                    <Search
-                        placeholder="Tìm kiếm đề thi..."
-                        allowClear
-                        enterButton={<SearchOutlined />}
-                        size="large"
-                        onSearch={handleSearch}
-                        onChange={(e) => handleSearch(e.target.value)}
-                        style={{ maxWidth: 500 }}
-                        className={styles.searchBox}
+                    
+                    <Tabs 
+                        defaultActiveKey="all" 
+                        onChange={handleTabChange}
+                        className={styles.modernTabs}
+                        items={[
+                            { key: 'all', label: 'Tất cả' },
+                            { key: 'popular', label: 'Phổ biến nhất' },
+                            { key: 'new', label: 'Mới nhất' }
+                        ]}
                     />
                 </div>
 
-                <Tabs 
-                    defaultActiveKey="all" 
-                    onChange={handleTabChange}
-                    className={styles.examTabs}
-                    items={[
-                        { 
-                            key: 'all', 
-                            label: (
-                                <span>
-                                    <FireOutlined /> Tất cả ({totalExams})
-                                </span>
-                            )
-                        },
-                        { 
-                            key: 'popular', 
-                            label: (
-                                <span>
-                                    <StarOutlined /> Phổ biến
-                                </span>
-                            )
-                        },
-                        { 
-                            key: 'new', 
-                            label: (
-                                <span>
-                                    <RocketOutlined /> Mới nhất
-                                </span>
-                            )
-                        }
-                    ]}
-                />
-
-                <ExamGrid 
-                    exams={filteredExams}
-                    loading={loading}
-                    error={error}
-                    onStartExam={handleStartExam}
-                />
+                <div className={styles.gridWrapper}>
+                    <ExamGrid 
+                        exams={filteredExams}
+                        loading={loading}
+                        error={error}
+                        onStartExam={handleStartExam}
+                    />
+                </div>
 
                 {!loading && !error && filteredExams.length > 0 && (
                     <div className={styles.viewAllWrapper}>
                         <Button 
-                            type="primary" 
                             size="large"
                             onClick={() => navigate('/exams')}
                             className={styles.viewAllBtn}
                         >
-                            Xem tất cả
-                            <RightOutlined />
+                            Xem kho đề thi <RightOutlined />
                         </Button>
                     </div>
                 )}
@@ -279,29 +275,28 @@ const Home: React.FC = () => {
             {/* CTA Section */}
             {!isAuthenticated && (
                 <section className={styles.ctaSection}>
-                    <Card className={styles.ctaCard} bordered={false}>
-                        <Row align="middle" gutter={[24, 24]}>
-                            <Col xs={24} md={16}>
-                                <Title level={2} style={{ color: 'white', marginBottom: 16 }}>
-                                    Bắt đầu hành trình học tập của bạn
-                                </Title>
-                                <Paragraph style={{ color: 'rgba(255,255,255,0.85)', fontSize: '16px' }}>
-                                    Đăng ký ngay để truy cập đầy đủ các tính năng
-                                </Paragraph>
-                            </Col>
-                            <Col xs={24} md={8} style={{ textAlign: 'right' }}>
-                                <Button 
-                                    type="primary" 
-                                    size="large"
-                                    icon={<RocketOutlined />}
-                                    onClick={() => navigate('/register')}
-                                    className={styles.ctaButton}
-                                >
-                                    Đăng ký miễn phí
-                                </Button>
-                            </Col>
-                        </Row>
-                    </Card>
+                    <div className={styles.ctaContent}>
+                        <div className={styles.ctaText}>
+                            <Title level={2} style={{ color: 'white', margin: 0 }}>
+                                Sẵn sàng bứt phá điểm số?
+                            </Title>
+                            <Paragraph style={{ color: 'rgba(255,255,255,0.9)', marginTop: 12, fontSize: 16 }}>
+                                Tham gia cộng đồng hàng ngàn học viên đang ôn luyện mỗi ngày.
+                            </Paragraph>
+                        </div>
+                        <Button 
+                            type="primary" 
+                            size="large"
+                            icon={<RocketOutlined />}
+                            onClick={() => navigate('/register')}
+                            className={styles.ctaButton}
+                        >
+                            Đăng ký miễn phí ngay
+                        </Button>
+                    </div>
+                    {/* Decorative circles */}
+                    <div className={styles.circle1}></div>
+                    <div className={styles.circle2}></div>
                 </section>
             )}
         </div>

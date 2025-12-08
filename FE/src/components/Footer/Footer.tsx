@@ -35,7 +35,7 @@ const AppFooter: React.FC = () => {
                                 mang đến trải nghiệm học tập hiện đại và hiệu quả.
                             </Paragraph>
                             <Space size="middle" className={styles.socialIcons}>
-                                <a href="#" className={styles.socialLink}>
+                                <a href="https://www.facebook.com/thieu.qt.05" className={styles.socialLink}>
                                     <FacebookOutlined />
                                 </a>
                                 <a href="#" className={styles.socialLink}>
@@ -111,7 +111,7 @@ const AppFooter: React.FC = () => {
                 {/* Bottom Bar */}
                 <div className={styles.footerBottom}>
                     <Text className={styles.copyright}>
-                        © {currentYear} EduTest. All rights reserved. Developed with ❤️ by EdTech Team
+                        © {currentYear} EduTest. Được phát triển bởi Nhóm Apha.
                     </Text>
                 </div>
             </div>

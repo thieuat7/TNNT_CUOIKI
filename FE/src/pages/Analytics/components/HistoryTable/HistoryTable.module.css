@@ -1,32 +1,126 @@
+/* --- CONTAINER CHÍNH --- */
 .tableCard {
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-  border: none;
-  margin-bottom: 16px;
-  animation: fadeInUp 0.6s ease-out;
+  border-radius: 16px; /* Bo góc mềm mại */
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px -10px rgba(5, 150, 105, 0.1); /* Bóng đổ xanh nhẹ */
+  background: #fff;
+  overflow: hidden;
 }
 
+/* Tiêu đề card */
 .tableCard :global(.ant-card-head) {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-  border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+  border-bottom: 1px solid #f1f5f9;
+  padding: 0 24px;
+  min-height: 60px;
+}
+
+.tableCard :global(.ant-card-head-title) {
+  padding: 20px 0;
+  font-size: 18px;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tableCard :global(.ant-card-head-title .anticon) {
+  color: #059669; /* Icon xanh ngọc */
+  font-size: 20px;
+  background: #ecfdf5;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* --- TÙY CHỈNH BẢNG (TABLE) --- */
+
+/* 1. Header của bảng */
+.tableCard :global(.ant-table-thead > tr > th) {
+  background: #f9fafb; /* Nền xám rất nhạt */
+  color: #4b5563;       /* Chữ xám trung tính */
   font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* 2. Các dòng dữ liệu (Rows) */
+.tableCard :global(.ant-table-tbody > tr > td) {
+  padding: 16px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  transition: all 0.2s;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .tableCard {
-    border-radius: 16px;
-    margin-bottom: 12px;
-  }
+/* Hiệu ứng khi di chuột vào dòng */
+.tableCard :global(.ant-table-tbody > tr:hover > td) {
+  background-color: #ecfdf5 !important; /* Xanh phấn cực nhạt */
+}
+
+/* --- CÁC THÀNH PHẦN CON --- */
+
+/* Tên bài thi */
+.tableCard :global(.ant-typography strong) {
+  color: #1f2937;
+  font-size: 15px;
+}
+
+/* Tên môn học (Secondary Text) */
+.tableCard :global(.ant-typography-secondary) {
+  color: #9ca3af;
+}
+
+/* Tag thời gian (Ghi đè màu xanh dương mặc định của code React thành màu Xanh Teal cho hợp theme) */
+.tableCard :global(.ant-tag-blue) {
+  background-color: #f0fdfa;
+  border-color: #ccfbf1;
+  color: #0d9488; /* Màu Teal đậm đà hơn */
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* Vòng tròn điểm số */
+.tableCard :global(.ant-progress-text) {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- BUTTONS (QUAN TRỌNG) --- */
+
+/* Nút "Phân tích" (Primary) - Đổi từ xanh dương Antd sang Xanh Ngọc */
+.tableCard :global(.ant-btn-primary) {
+  background-color: #059669;
+  border-color: #059669;
+  box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.tableCard :global(.ant-btn-primary:hover) {
+  background-color: #047857 !important;
+  border-color: #047857 !important;
+}
+
+/* Nút "Xem lại" (Default) */
+.tableCard :global(.ant-btn-default) {
+  border-radius: 8px;
+  border-color: #d1d5db;
+  color: #4b5563;
+}
+
+.tableCard :global(.ant-btn-default:hover) {
+  border-color: #059669;
+  color: #059669;
+}
+
+/* --- PHÂN TRANG (PAGINATION) --- */
+.tableCard :global(.ant-pagination-item-active) {
+  border-color: #059669;
+}
+
+.tableCard :global(.ant-pagination-item-active a) {
+  color: #059669;
+}
+
+.tableCard :global(.ant-pagination-item:hover) {
+  border-color: #059669;
+}
+
+.tableCard :global(.ant-pagination-item:hover a) {
+  color: #059669;
 }

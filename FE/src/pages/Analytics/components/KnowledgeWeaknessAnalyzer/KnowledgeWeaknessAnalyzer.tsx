@@ -80,24 +80,26 @@ const KnowledgeWeaknessAnalyzer: React.FC = () => {
   // --- Render Component chính ---
   return (
     <>
-      {/* Card chứa bộ lọc */}
+      {/* THÊM: className={styles.analyzerCard} */}
       <Card
+        className={styles.analyzerCard}
         title={
           <Title level={4} style={{ margin: 0 }}>
-            <ExperimentOutlined style={{ marginRight: 8, color: '#1890ff' }} />
-            Phân tích Điểm yếu theo Loại Kiến thức
+            {/* ĐỔI: color từ '#1890ff' sang '#059669' (Xanh ngọc) */}
+            <ExperimentOutlined style={{ marginRight: 8, color: '#059669' }} />
+            Phân tích điểm yếu theo loại kiến thức
           </Title>
         }
         bordered={false}
         style={{ marginTop: 16 }}
       >
-        <Paragraph type="secondary" style={{ marginBottom: 24 }}>
+        <Paragraph type="secondary" style={{ marginBottom: 24, fontSize: '15px' }}>
           Chọn loại kiến thức và môn học (tùy chọn), sau đó nhấn "Phân tích" 
           để xem báo cáo chi tiết về các kỹ năng bạn cần cải thiện.
         </Paragraph>
         
-        {/* === PHẦN BỘ LỌC === */}
-        <Row gutter={[16, 16]} className={styles.filterBar}>
+        {/* === PHẦN BỘ LỌC (Giữ nguyên className={styles.filterBar}) === */}
+        <Row gutter={[24, 24]} className={styles.filterBar}>
           <Col xs={24} md={12}>
             <Text strong style={{ display: 'block', marginBottom: 8 }}>
               <BookOutlined /> 1. Chọn loại kiến thức (bắt buộc):
@@ -116,13 +118,12 @@ const KnowledgeWeaknessAnalyzer: React.FC = () => {
             </Text>
             <Select
               style={{ width: '100%' }}
-              placeholder="Tất cả môn học"
+              placeholder="Chọn môn học..."
               allowClear
               loading={subjectsLoading}
               onChange={(value) => setSelectedSubjectId(value)}
               value={selectedSubjectId}
             >
-              <Option value={undefined}>Tất cả môn học</Option>
               {subjects.map((subject: Subject) => (
                 <Option key={subject.id} value={subject.id}>
                   {subject.name}
@@ -138,22 +139,22 @@ const KnowledgeWeaknessAnalyzer: React.FC = () => {
         </Row>
 
         {/* === NÚT KÍCH HOẠT PHÂN TÍCH === */}
-        <div style={{ textAlign: 'center', marginTop: 24 }}>
+        <div style={{ textAlign: 'center', marginTop: 32 }}>
+          {/* THÊM: className={styles.analyzeBtn} */}
           <Button 
             type="primary" 
             size="large" 
             icon={<ExperimentOutlined />}
             onClick={handleAnalyzeClick}
-            loading={reportLoading} // Gắn loading vào nút
+            loading={reportLoading}
+            className={styles.analyzeBtn}
           >
             Phân tích Ngay
           </Button>
         </div>
       </Card>
 
-      {/* === MODAL HIỂN THỊ KẾT QUẢ ===
-        Truyền tất cả dữ liệu cần thiết xuống component con
-      */}
+      {/* === MODAL HIỂN THỊ KẾT QUẢ === */}
       <AnalysisResultModal
         visible={isModalVisible}
         loading={reportLoading}

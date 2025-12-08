@@ -44,7 +44,7 @@ const Guide: React.FC = () => {
             <section className={styles.heroSection}>
                 <div className={styles.heroContent}>
                     <Title level={1} className={styles.heroTitle}>
-                        📚 Hướng dẫn Sử dụng
+                        📚 Hướng dẫn sử dụng
                     </Title>
                     <Paragraph className={styles.heroDescription}>
                         Tất cả những gì bạn cần biết để sử dụng EduTest hiệu quả
@@ -86,7 +86,7 @@ const Guide: React.FC = () => {
                             header={
                                 <Space>
                                     <UserAddOutlined className={styles.panelIcon} />
-                                    <Text strong>1. Đăng ký Tài khoản</Text>
+                                    <Text strong>1. Đăng Ký Tài khoản</Text>
                                 </Space>
                             } 
                             key="1"
@@ -120,7 +120,7 @@ const Guide: React.FC = () => {
                             header={
                                 <Space>
                                     <LoginOutlined className={styles.panelIcon} />
-                                    <Text strong>2. Đăng nhập</Text>
+                                    <Text strong>2. Đăng Nhập</Text>
                                 </Space>
                             } 
                             key="2"
@@ -148,7 +148,7 @@ const Guide: React.FC = () => {
                             header={
                                 <Space>
                                     <FileSearchOutlined className={styles.panelIcon} />
-                                    <Text strong>3. Tìm kiếm và Chọn Đề thi</Text>
+                                    <Text strong>3. Tìm Kiếm Và Chọn Đề Thi</Text>
                                 </Space>
                             } 
                             key="3"
@@ -183,14 +183,14 @@ const Guide: React.FC = () => {
                             header={
                                 <Space>
                                     <EditOutlined className={styles.panelIcon} />
-                                    <Text strong>4. Làm Bài thi</Text>
+                                    <Text strong>4. Làm Bài Thi</Text>
                                 </Space>
                             } 
                             key="4"
                         >
                             <div className={styles.panelContent}>
                                 <Paragraph>
-                                    <strong>Giao diện làm bài:</strong>
+                                    <strong>Giao diện Làm Bài:</strong>
                                 </Paragraph>
                                 <ul>
                                     <li><strong>Timer:</strong> Đếm ngược thời gian còn lại ở góc trên</li>
@@ -219,7 +219,7 @@ const Guide: React.FC = () => {
                             header={
                                 <Space>
                                     <CheckCircleOutlined className={styles.panelIcon} />
-                                    <Text strong>5. Xem Kết quả</Text>
+                                    <Text strong>5. Xem Kết Quả</Text>
                                 </Space>
                             } 
                             key="5"
@@ -244,7 +244,7 @@ const Guide: React.FC = () => {
                             header={
                                 <Space>
                                     <BarChartOutlined className={styles.panelIcon} />
-                                    <Text strong>6. Theo dõi Tiến độ</Text>
+                                    <Text strong>6. Theo Dõi Tiến Độ</Text>
                                 </Space>
                             } 
                             key="6"

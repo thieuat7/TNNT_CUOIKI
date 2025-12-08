@@ -1,32 +1,101 @@
+/* 1. Căn giữa Loading Spinner */
 .loader {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 300px;
+  flex-direction: column;
+  gap: 16px;
 }
 
+/* 2. Phần Header tóm tắt */
 .summaryHeader {
+  background-color: #fafafa;
   padding: 16px;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border-radius: 8px;
+  border: 1px dashed #d9d9d9;
+  margin-bottom: 24px;
+}
+
+/* 3. Thẻ thống kê (Statistic Cards) */
+/* Tạo hiệu ứng nổi khối nhẹ nhàng */
+.statCard {
+  background: #fdfdfd !important;
+  border-radius: 12px !important;
+  border: 1px solid #f0f0f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Hiệu ứng nhấc lên khi di chuột vào thẻ thống kê */
+.statCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  border-color: #e6f7ff !important;
+}
+
+/* Tùy chỉnh font chữ bên trong Statistic của Antd */
+.statCard :global(.ant-statistic-title) {
+  font-size: 13px;
+  color: #8c8c8c;
+  margin-bottom: 6px;
+}
+
+.statCard :global(.ant-statistic-content) {
+  font-weight: 600;
+}
+
+/* 4. Danh sách kỹ năng (Skill List Items) */
+.listItemHover {
+  padding: 16px !important; /* Tăng khoảng cách để thoáng hơn */
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f5f5f5;
+  margin-bottom: 8px;
+}
+
+/* Hiệu ứng nền xám nhẹ khi di chuột vào từng kỹ năng */
+.listItemHover:hover {
+  background-color: #fafafa;
+}
+
+.listItemHover:last-child {
+  border-bottom: none;
+}
+
+/* 5. Tùy chỉnh Modal (Nếu cần chỉnh style global cho modal này) */
+.reportModal :global(.ant-modal-content) {
   border-radius: 12px;
-  margin-bottom: 16px;
+  overflow: hidden;
 }
 
-.reportList {
-  max-height: 400px;
-  overflow-y: auto;
+.reportModal :global(.ant-modal-header) {
+  border-radius: 12px 12px 0 0;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
 }
 
-.reportList::-webkit-scrollbar {
-  width: 6px;
+.reportModal :global(.ant-modal-body) {
+  padding: 24px;
+  background-color: #ffffff;
 }
 
-.reportList::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 10px;
-}
-
-.reportList::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 10px;
+/* 6. Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+  .statCard {
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  
+  .summaryHeader {
+    padding: 12px;
+  }
+  
+  .listItemHover {
+    padding: 12px !important;
+  }
 }

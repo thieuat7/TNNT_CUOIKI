@@ -1,67 +1,49 @@
-/* Tệp: src/components/Header/Header.module.css */
-
-.header {
-    display: flex;
-    justify-content: space-between; /* Đẩy các phần tử ra xa nhau */
-    align-items: center;
-    padding: 0 24px; /* Giảm padding mặc định */
-}
-
-.logo {
-    margin-right: 24px;
-}
-
-.menu {
-    flex: 1; /* Cho phép menu chiếm phần lớn không gian */
-    border-bottom: none; /* Bỏ đường viền mặc định của AntD Menu */
-}
-
+/* --- 1. Layout & Container --- */
 .modernHeader {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    height: 80px; /* Tăng chiều cao Header lên một chút để chứa nút to hơn */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
     position: sticky;
     top: 0;
     z-index: 1000;
-    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #f0f0f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
 .headerContainer {
-    max-width: 1500px;
+    max-width: 1280px; /* Mở rộng khung chứa một chút */
+    height: 100%;
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 70px;
 }
 
-/* Logo */
+/* --- 2. Logo Section --- */
 .logoLink {
     text-decoration: none;
-    transition: transform 0.3s ease;
-}
-
-.logoLink:hover {
-    transform: scale(1.02);
+    display: block;
 }
 
 .logoWrapper {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
 }
 
 .logoIcon {
-    width: 45px;
-    height: 45px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
+    width: 44px; /* Tăng nhẹ logo */
+    height: 44px;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 22px;
     color: #fff;
-    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
 }
 
 .logoText {
@@ -70,204 +52,187 @@
 }
 
 .logoMain {
-    font-size: 24px;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1;
+    font-size: 22px; /* To hơn */
+    font-weight: 800;
+    color: #059669;
+    line-height: 1.1;
     letter-spacing: -0.5px;
 }
 
 .logoSub {
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.8);
-    font-weight: 400;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
 }
 
-/* Navigation */
+/* --- 3. Desktop Navigation --- */
 .navMenu {
     display: flex;
+    align-items: center;
     gap: 8px;
-    flex: 1;
-    justify-content: center;
+    background: #f1f5f9;
+    padding: 6px 8px;
+    border-radius: 14px;
 }
 
 .navItem {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 20px;
+    padding: 10px 20px; /* Nút menu to hơn */
     border-radius: 10px;
-    color: rgba(255, 255, 255, 0.85);
-    font-weight: 500;
+    color: #64748b;
+    font-weight: 600;
     font-size: 15px;
     text-decoration: none;
-    transition: all 0.3s ease;
-    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navItem:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
-    transform: translateY(-2px);
+    color: #059669;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
 }
 
 .navItem.active {
-    background: rgba(255, 255, 255, 0.25);
-    color: #fff;
-    font-weight: 600;
-}
-
-.navItem.active::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40px;
-    height: 3px;
     background: #fff;
-    border-radius: 2px;
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+    color: #059669;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
 }
 
-/* User Profile Section */
+/* --- 4. Auth & User Section (TRỌNG TÂM SỬA ĐỔI) --- */
+.authSection {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* Tăng khoảng cách giữa 2 nút Đăng nhập/Đăng ký */
+}
+
+/* User Profile (Khi đã đăng nhập) */
 .userProfile {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     cursor: pointer;
-    padding: 8px 16px;
-    border-radius: 10px;
-    transition: all 0.3s ease;
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 6px 16px 6px 24px;
+    border-radius: 40px; /* Bo tròn hoàn toàn */
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    background-color: #e1e2e3; /* Thêm nền nhẹ */
+    min-width: 220px;
 }
 
 .userProfile:hover {
-    background-color: #ffffff;
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
-    transform: translateY(-1px);
+    background-color: #fff;
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 .userInfo {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    margin-right: 4px;
-    min-width: 120px;
+    margin-right: 8px;
+    min-width: 130px;
     gap: 2px;
 }
 
 .userName {
     font-size: 15px;
-    font-weight: 700;
-    color: #1a202c;
+    font-weight: 600;
+    color: #1f2937;
     line-height: 20px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 180px;
-    letter-spacing: -0.2px;
 }
 
 .userRole {
     font-size: 13px;
-    font-weight: 500;
-    color: #667eea;
-    line-height: 18px;
+    color: #6b7280;
+    line-height: 16px;
     white-space: nowrap;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
-/* Badge Animation */
-.userProfile :global(.ant-badge-dot) {
-    width: 8px;
-    height: 8px;
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    box-shadow: 0 0 0 2px #fff, 0 0 8px rgba(16, 185, 129, 0.5);
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse {
-    0%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.7;
-    }
-}
-
-/* Avatar Enhancement */
-.userProfile :global(.ant-avatar) {
-    transition: all 0.3s ease;
-}
-
-.userProfile:hover :global(.ant-avatar) {
-    transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4) !important;
-}
-
-/* Auth Section */
-.authSection {
-    display: flex;
-    align-items: center;
-    margin-left: auto;   /* đẩy sang phải */
-    margin-right: 10px;  /* cách mép phải 10px */
-}
-
+/* Buttons (Khi chưa đăng nhập) */
 .loginBtn,
 .registerBtn {
-    border-radius: 8px;
-    font-weight: 500;
-    height: 38px;
-    padding: 0 20px;
+    height: 48px; /* Tăng chiều cao lên 48px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px; /* Chữ to hơn */
+    font-weight: 700; /* Chữ đậm hơn */
+    border-radius: 12px; /* Bo góc hiện đại */
     transition: all 0.3s ease;
+    letter-spacing: 0.3px;
 }
 
+/* Nút Đăng nhập */
 .loginBtn {
-    border: 1.5px solid #e2e8f0;
-    color: #4a5568;
+    padding: 0 28px;
+    border: 2px solid #e2e8f0; /* Viền dày hơn một chút */
+    color: #475569;
+    background: transparent;
+    min-width: 130px;
 }
 
 .loginBtn:hover {
-    border-color: #667eea;
-    color: #667eea;
-    background: rgba(102, 126, 234, 0.05);
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+    color: #059669;
+    border-color: #059669;
+    background: #ecfdf5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
 }
 
+/* Nút Đăng ký (Nổi bật nhất) */
 .registerBtn {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0 32px; /* Rộng hơn nữa */
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%); /* Gradient cho bắt mắt */
+    color: #fff;
     border: none;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3); /* Bóng đổ sâu hơn */
+    min-width: 140px;
 }
 
 .registerBtn:hover {
-    background: linear-gradient(135deg, #5568d3 0%, #6a4190 100%);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #047857 0%, #059669 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4); /* Hiệu ứng nổi lên khi hover */
 }
 
-/* Mobile Menu Button */
+/* --- 5. Mobile Elements --- */
 .mobileMenuBtn {
     display: none;
-    background: rgba(255, 255, 255, 0.2) !important;
-    border: none !important;
-    color: #fff !important;
-    font-size: 20px;
-    width: 40px;
-    height: 40px;
+    border: none;
+    background: transparent;
+    font-size: 24px; /* Icon burger to hơn */
+    color: #334155;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
 }
 
-/* Mobile Drawer */
+.mobileMenuBtn:hover {
+    background: #f1f5f9;
+    color: #059669;
+}
+
+/* --- 6. Mobile Drawer --- */
+.mobileDrawer :global(.ant-drawer-header) {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 20px;
+}
+
 .drawerLogo {
-    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #059669;
     font-weight: 700;
-    color: #667eea;
+    font-size: 20px;
 }
 
 .drawerContent {
@@ -275,104 +240,68 @@
     flex-direction: column;
     height: 100%;
 }
-    
-.drawerNav {
-    flex: 1;
-    padding: 8px 0;
-}
 
-.drawerUser {
+.drawerUserSection {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 24px 0;
-    border-bottom: 1px solid #f0f0f0;
+    padding: 32px 20px;
+    background: linear-gradient(180deg, #ecfdf5 0%, #fff 100%);
+    border-radius: 20px;
+    margin-bottom: 24px;
+    border: 1px solid #d1fae5;
 }
 
-.drawerUserSection {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 24px 16px;
-  border-bottom: 1px solid #e5e7eb;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  margin: -24px -24px 24px -24px;
-}
-
-.drawerUserSection :global(.ant-avatar) {
-    border: 3px solid #fff;
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-}
-
-.drawerUserName {
-    font-size: 20px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-top: 16px;
-    text-align: center;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    letter-spacing: -0.3px;
-}
-
-.drawerUserEmail {
-    font-size: 15px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.95);
-    margin-top: 6px;
-    text-align: center;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+.drawerNav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .drawerNavItem {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    color: #4a5568;
-    font-size: 16px;
+    gap: 16px;
+    padding: 16px 20px; /* To hơn trên mobile để dễ bấm */
+    border-radius: 12px;
+    color: #4b5563;
+    font-weight: 500;
+    font-size: 17px;
     text-decoration: none;
-    border-radius: 8px;
-    margin-bottom: 8px;
-    transition: all 0.3s ease;
+    transition: all 0.2s;
 }
 
 .drawerNavItem:hover {
-    background: #f7fafc;
-    color: #667eea;
+    background-color: #f8fafc;
+    color: #059669;
 }
 
 .drawerNavItem.active {
-    background: #eef2ff;
-    color: #667eea;
-    font-weight: 600;
-}
-
-.drawerNavItem.danger {
-  color: #ff4d4f;
-}
-
-.drawerNavItem.danger:hover {
-  background: #fff1f0;
-  color: #ff4d4f;
+    background-color: #ecfdf5;
+    color: #059669;
+    font-weight: 700;
 }
 
 .drawerDivider {
     height: 1px;
-    background: #f0f0f0;
+    background: #e2e8f0;
     margin: 12px 0;
 }
 
-.drawerAuth {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 16px;
-    border-top: 1px solid #f0f0f0;
+.danger {
+    color: #ef4444;
 }
 
-/* Responsive */
+.danger:hover {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+/* --- 7. Responsive Breakpoints --- */
 @media (max-width: 992px) {
-    .navMenu {
+    .navMenu,
+    .authSection {
         display: none;
     }
 
@@ -383,56 +312,29 @@
 
 @media (max-width: 768px) {
     .headerContainer {
-        padding: 0 20px;
-        gap: 8px;
+        padding: 0 16px;
     }
-
+    
     .logoSub {
         display: none;
     }
 
-    .authSection {
-        margin-left: auto;
-        margin-right: 8px;
-    }
-
-    .userName {
+    .userInfo {
         display: none;
     }
-
-    .userProfile {
-        padding: 4px 8px;
-    }
-
-    .loginBtn,
-    .registerBtn {
-        padding: 4px 12px !important;
-        height: 36px !important;
-        font-size: 13px;
-    }
-
-    .mobileMenuBtn {
-        margin-left: 0;
-    }
-
-    .userInfo {
-    display: none;
-  }
 }
 
-@media (max-width: 480px) {
-    .headerContainer {
-        padding: 0 16px;
-    }
-
-    .loginBtn span,
-    .registerBtn span {
-        display: none;
+/* Tablet adjustments */
+@media (min-width: 993px) and (max-width: 1200px) {
+    .navItem {
+        padding: 8px 12px;
+        font-size: 14px;
     }
 
     .loginBtn,
     .registerBtn {
-        width: 36px;
-        padding: 0 !important;
+        padding: 0 20px;
+        min-width: 110px;
+        font-size: 15px;
     }
 }

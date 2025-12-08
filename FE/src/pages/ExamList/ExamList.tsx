@@ -75,40 +75,21 @@ const ExamList: React.FC = () => {
         }
     }, [exams, searchText, sortBy]); // 'exams' từ hook là dependency
 
-    // 🚫 Xóa toàn bộ hàm handleStartExam (đã chuyển vào hook)
-    /*
-    const handleStartExam = (examId: number) => {
-        try {
-            if (typeof examId === 'number' && examId > 0) {
-                navigate(`/exams/${examId}`);
-            } else {
-                console.error('Invalid exam ID:', examId);
-            }
-        } catch (err) {
-            console.error('Error navigating to exam:', err);
-        }
-    };
-    */
-    
-    const handleRetry = () => {
-        window.location.reload();
-    };
-
     return (
         <div className={styles.examListContainer}>
-            {/* Header Section (Không đổi) */}
-            <div className={styles.headerSection}>
+            {/* Header Section */}
+            <section className={styles.headerSection}>
                 <div className={styles.headerContent}>
-                    <Title level={2} className={styles.pageTitle}>
-                        Danh sách Đề thi
+                    <Title level={1} className={styles.pageTitle}>
+                        Danh sách đề thi
                     </Title>
                     <Text className={styles.pageDescription}>
-                        Khám phá và tham gia các bài thi để nâng cao kiến thức của bạn
+                        Khám phá và tham gia các bài thi trực tuyến chất lượng cao
                     </Text>
                 </div>
-            </div>
+            </section>
 
-            {/* Filter Component (Không đổi) */}
+            {/* Filter Section */}
             <ExamFilter
                 searchText={searchText}
                 sortBy={sortBy}
@@ -117,23 +98,22 @@ const ExamList: React.FC = () => {
                 loading={loading}
             />
 
-            {/* Results Info (Không đổi) */}
-            {!loading && !error && (
-                <div className={styles.resultsInfo}>
-                    <Text className={styles.resultsText}>
-                        Tìm thấy <strong>{Array.isArray(filteredExams) ? filteredExams.length : 0}</strong> đề thi
-                    </Text>
+            {/* Results Info */}
+            <div className={styles.resultsInfo}>
+                <div className={styles.resultsText}>
+                    Tìm thấy <strong>{filteredExams.length}</strong> đề thi
                 </div>
-            )}
+            </div>
 
-            {/* Grid Component (Cập nhật 'onRetry') */}
-            <ExamGrid
-                loading={loading}
-                error={error}
-                exams={Array.isArray(filteredExams) ? filteredExams : []}
-                onStartExam={handleStartExam} 
-                onRetry={handleRetry} 
-            />
+            {/* Content Area */}
+            <div className={styles.contentArea}>
+                <ExamGrid
+                    exams={filteredExams}
+                    loading={loading}
+                    error={error}
+                    onStartExam={handleStartExam}
+                />
+            </div>
         </div>
     );
 };

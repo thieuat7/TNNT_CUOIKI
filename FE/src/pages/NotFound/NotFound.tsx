@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Space, Typography } from 'antd';
+import { Button, Typography } from 'antd';
 import { HomeOutlined, ArrowLeftOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import styles from './NotFound.module.css';
@@ -10,49 +10,48 @@ const NotFound: React.FC = () => {
     const navigate = useNavigate();
 
     return (
-        <div className={styles.notFoundContainer}>
-            <div className={styles.content}>
-                {/* 404 Animation */}
-                <div className={styles.errorCode}>
-                    <span className={styles.digit}>4</span>
-                    <span className={styles.digit}>0</span>
-                    <span className={styles.digit}>4</span>
-                </div>
+        <div className={styles.container}>
+            {/* Background Blobs (Updated Colors) */}
+            <div className={styles.backgroundShapes}>
+                <div className={`${styles.shape} ${styles.shape1}`}></div>
+                <div className={`${styles.shape} ${styles.shape2}`}></div>
+                <div className={`${styles.shape} ${styles.shape3}`}></div>
+            </div>
 
-                {/* Message */}
-                <Title level={2} className={styles.title}>
-                    Oops! Trang không tồn tại
-                </Title>
-                <Text className={styles.description}>
-                    Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không khả dụng.
-                </Text>
+            {/* Glass Card */}
+            <div className={styles.glassCard}>
+                <div className={styles.content}>
+                    <div className={styles.errorCode}>
+                        404
+                    </div>
+                    
+                    <Title level={2} className={styles.title}>
+                        Ôi! Trang này đi lạc vào rừng rồi.
+                    </Title>
+                    
+                    <Text className={styles.description}>
+                        Có vẻ như đường dẫn bạn tìm kiếm đã mọc rêu phong hoặc bị che khuất. Hãy thử quay lại lối cũ nhé.
+                    </Text>
 
-                {/* Actions */}
-                <Space size="large" className={styles.actions}>
-                    <Button 
-                        size="large"
-                        icon={<ArrowLeftOutlined />}
-                        onClick={() => navigate(-1)}
-                        className={styles.backBtn}
-                    >
-                        Quay lại
-                    </Button>
-                    <Button 
-                        type="primary"
-                        size="large"
-                        icon={<HomeOutlined />}
-                        onClick={() => navigate('/')}
-                        className={styles.homeBtn}
-                    >
-                        Trang chủ
-                    </Button>
-                </Space>
-
-                {/* Decorative Elements */}
-                <div className={styles.decorations}>
-                    <div className={styles.circle}></div>
-                    <div className={styles.circle}></div>
-                    <div className={styles.circle}></div>
+                    <div className={styles.actions}>
+                        <Button 
+                            size="large"
+                            icon={<ArrowLeftOutlined />}
+                            onClick={() => navigate(-1)}
+                            className={styles.ghostBtn}
+                        >
+                            Quay lại lối cũ
+                        </Button>
+                        <Button 
+                            type="primary"
+                            size="large"
+                            icon={<HomeOutlined />}
+                            onClick={() => navigate('/')}
+                            className={styles.primaryBtn}
+                        >
+                            Về trang chủ
+                        </Button>
+                    </div>
                 </div>
             </div>
         </div>

@@ -60,7 +60,7 @@ export const ChapterList: React.FC<ChapterListProps> = ({
       dataIndex: 'subjectName', 
       key: 'subjectName',
       width: 200,
-      render: (text) => <Tag color="blue">{text}</Tag>
+      render: (text) => <Tag color="cyan">{text}</Tag>
     },
     {
       title: 'Số bài học',

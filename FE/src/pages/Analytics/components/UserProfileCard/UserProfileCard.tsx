@@ -1,3 +1,5 @@
+// src/pages/Analytics/components/UserProfileCard/UserProfileCard.tsx
+
 import React from 'react';
 import { Card, Row, Col, Avatar, Typography, Tag, Space, Statistic } from 'antd';
 import { 
@@ -12,35 +14,44 @@ import styles from './UserProfileCard.module.css';
 
 const { Title, Text } = Typography;
 
+// Định nghĩa kiểu dữ liệu User (hoặc import từ types chung của bạn)
 interface CurrentUser {
   fullName?: string;
   email?: string;
   role?: string;
+  avatar?: string; // Thêm avatar nếu có
 }
 
+// 1. CẬP NHẬT INTERFACE: Thêm totalExams
 interface UserProfileCardProps {
   user: CurrentUser | null;
   isAuthenticated?: boolean;
+  totalExams?: number; // <-- Prop mới nhận từ Analytics
 }
 
-const UserProfileCard: React.FC<UserProfileCardProps> = ({ user, isAuthenticated = true }) => {
-  // Mock data for demo - replace with real data from API
-  const userStats = {
-    streak: 7,
-    totalExams: 45,
-    level: 'Gold',
+const UserProfileCard: React.FC<UserProfileCardProps> = ({ 
+  user, 
+  isAuthenticated = true,
+  totalExams = 0 // <-- Nhận giá trị, mặc định là 0
+}) => {
+  
+  // Dữ liệu giả định cho các chỉ số chưa có API (Level, Streak, JoinDate)
+  // Đã xóa 'totalExams' khỏi đây vì dùng prop thật
+  const mockStats = {
+    streak: 30, 
+    level: 'Platinum',
     joinDate: '01/2024'
   };
 
   const getRankColor = (level: string) => {
     const colors: Record<string, string> = {
-      'Bronze': '#cd7f32',
-      'Silver': '#c0c0c0',
-      'Gold': '#ffd700',
-      'Platinum': '#e5e4e2',
-      'Diamond': '#b9f2ff'
+      'Bronze': '#92400e',
+      'Silver': '#64748b',
+      'Gold': '#059669',
+      'Platinum': '#0891b2',
+      'Diamond': '#ef2a2aff'
     };
-    return colors[level] || '#1890ff';
+    return colors[level] || '#059669';
   };
 
   const getRankIcon = (level: string) => {
@@ -59,7 +70,13 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({ user, isAuthenticated
       <div className={styles.profileHeader}>
         <div className={styles.avatarSection}>
           <div className={styles.avatarWrapper}>
-            <Avatar size={100} icon={<UserOutlined />} className={styles.avatar} />
+            {/* Hiển thị avatar từ user nếu có */}
+            <Avatar 
+                size={100} 
+                src={user?.avatar}
+                icon={<UserOutlined />} 
+                className={styles.avatar} 
+            />
             {isAuthenticated && (
               <div className={styles.verifiedBadge}>
                 <CheckCircleOutlined />
@@ -77,20 +94,20 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({ user, isAuthenticated
               </div>
               <div className={styles.infoItem}>
                 <CalendarOutlined className={styles.infoIcon} />
-                <Text type="secondary">Tham gia {userStats.joinDate}</Text>
+                <Text type="secondary">Tham gia {mockStats.joinDate}</Text>
               </div>
             </Space>
           </div>
         </div>
 
         <div className={styles.badgeSection}>
-          <Tag color={getRankColor(userStats.level)} className={styles.rankBadge}>
-            <span className={styles.rankIcon}>{getRankIcon(userStats.level)}</span>
-            <span className={styles.rankText}>{userStats.level}</span>
+          <Tag color={getRankColor(mockStats.level)} className={styles.rankBadge}>
+            <span className={styles.rankIcon}>{getRankIcon(mockStats.level)}</span>
+            <span className={styles.rankText}>{mockStats.level}</span>
           </Tag>
           <Tag color="orange" className={styles.streakBadge}>
             <FireOutlined />
-            <span>{userStats.streak} ngày</span>
+            <span>{mockStats.streak} ngày</span>
           </Tag>
         </div>
       </div>
@@ -99,24 +116,25 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({ user, isAuthenticated
         <Row gutter={16}>
           <Col span={12}>
             <div className={styles.statItem}>
-              <div className={styles.statIcon} style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
+              <div className={`${styles.statIcon} ${styles.primary}`}>
                 <TrophyOutlined />
               </div>
+              {/* 2. SỬ DỤNG DỮ LIỆU THẬT */}
               <Statistic
                 title="Bài thi đã làm"
-                value={userStats.totalExams}
+                value={totalExams} // <-- Sử dụng biến totalExams
                 valueStyle={{ fontSize: '20px', fontWeight: 'bold' }}
               />
             </div>
           </Col>
           <Col span={12}>
             <div className={styles.statItem}>
-              <div className={styles.statIcon} style={{ background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' }}>
+              <div className={`${styles.statIcon} ${styles.warning}`}>
                 <FireOutlined />
               </div>
               <Statistic
                 title="Chuỗi ngày"
-                value={userStats.streak}
+                value={mockStats.streak}
                 suffix="ngày"
                 valueStyle={{ fontSize: '20px', fontWeight: 'bold' }}
               />
@@ -128,10 +146,11 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({ user, isAuthenticated
   );
 };
 
-// Wrap với React.memo
+// 3. CẬP NHẬT MEMO: So sánh cả totalExams
 export default React.memo(UserProfileCard, (prevProps, nextProps) => {
   return (
     prevProps.user?.email === nextProps.user?.email &&
-    prevProps.isAuthenticated === nextProps.isAuthenticated
+    prevProps.isAuthenticated === nextProps.isAuthenticated &&
+    prevProps.totalExams === nextProps.totalExams // <-- Quan trọng: Rerender khi số bài làm thay đổi
   );
 });

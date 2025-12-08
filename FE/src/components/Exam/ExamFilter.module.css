@@ -1,61 +1,194 @@
+/* --- 1. Filter Container --- */
 .filterSection {
-    max-width: 1400px;
-    margin: 0 auto 32px;
+    background: #ffffff;
     padding: 24px;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 16px; /* Bo góc trùng khớp với các card khác */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); /* Bóng đổ nhẹ tạo độ nổi */
+    border: 1px solid #f1f5f9;
+    /* Căn giữa và đồng bộ với content */
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto 32px auto; /* Căn giữa theo chiều ngang */
+    /* Padding giống content area */
+    box-sizing: border-box;
 }
 
+/* Wrapper để đảm bảo filter nằm trong container chính */
+.filterWrapper {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- 2. Search Input Customization --- */
 .searchInput {
-    border-radius: 12px !important;
-    border: 2px solid #e2e8f0 !important;
-    transition: all 0.3s ease !important;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
 }
 
-.searchInput:hover,
-.searchInput:focus {
-    border-color: #667eea !important;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+.searchInput :global(.ant-input) {
+    border-radius: 12px 0 0 12px; /* Bo góc trái */
+    background-color: #f8fafc; /* Nền xám rất nhạt bên trong input */
+    border-color: #e2e8f0;
+    transition: all 0.3s;
+    font-size: 15px;
+    padding: 10px 16px;
 }
 
+.searchInput :global(.ant-input:hover),
+.searchInput :global(.ant-input:focus) {
+    border-color: #059669; /* Viền xanh khi focus */
+    background-color: #fff;
+}
+
+.searchInput :global(.ant-input-prefix) {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Tùy chỉnh nút Search (Kính lúp) */
+.searchInput :global(.ant-input-search-button) {
+    border-radius: 0 12px 12px 0 !important; /* Bo góc phải */
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important; /* Nền xanh thương hiệu */
+    border: none !important;
+    color: #fff !important;
+    font-weight: 600;
+    transition: all 0.3s;
+    height: 48px !important;
+    width: 48px !important;
+}
+
+.searchInput :global(.ant-input-search-button:hover) {
+    background: linear-gradient(135deg, #047857 0%, #059669 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+/* --- 3. Filter Controls (Right Side) --- */
 .filterControls {
     width: 100%;
     display: flex;
+    justify-content: flex-end; /* Đẩy sang phải trên màn hình lớn */
     align-items: center;
+    gap: 12px;
 }
 
 .filterIcon {
-    color: #667eea;
     font-size: 20px;
+    color: #059669; /* Icon màu xanh */
+    padding: 10px;
+    background: #ecfdf5; /* Nền icon xanh nhạt */
+    border-radius: 10px;
+    transition: all 0.3s;
 }
 
+.filterIcon:hover {
+    background: #d1fae5;
+    transform: scale(1.05);
+}
+
+/* --- 4. Sort Select Customization --- */
 .sortSelect {
     flex: 1;
-    border-radius: 12px !important;
+    max-width: 300px;
 }
 
+/* Tùy chỉnh khung Select của Antd */
 .sortSelect :global(.ant-select-selector) {
-    border: 2px solid #e2e8f0 !important;
     border-radius: 12px !important;
-    transition: all 0.3s ease !important;
+    border: 1.5px solid #e2e8f0 !important;
+    height: 48px !important; /* Đồng bộ chiều cao với input search size="large" */
+    display: flex;
+    align-items: center;
+    padding: 0 16px !important;
+    font-size: 15px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.sortSelect:hover :global(.ant-select-selector),
+.sortSelect:hover :global(.ant-select-selector) {
+    border-color: #059669 !important;
+}
+
 .sortSelect :global(.ant-select-focused .ant-select-selector) {
-    border-color: #667eea !important;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+    border-color: #059669 !important;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1) !important; /* Hiệu ứng tỏa sáng xanh */
 }
 
-@media (max-width: 768px) {
+.sortSelect :global(.ant-select-selection-item) {
+    line-height: 48px !important;
+    font-weight: 500;
+}
+
+.sortSelect :global(.ant-select-arrow) {
+    color: #059669;
+}
+
+/* --- 5. Responsive --- */
+/* Tablet */
+@media (max-width: 992px) {
+    .filterWrapper {
+        padding: 0 20px;
+    }
+
     .filterSection {
-        padding: 16px;
-        margin-bottom: 24px;
+        padding: 20px;
     }
 }
 
+/* Mobile */
+@media (max-width: 768px) {
+    .filterWrapper {
+        padding: 0 16px;
+    }
+
+    .filterSection {
+        padding: 16px;
+        margin-bottom: 20px;
+    }
+
+    .filterControls {
+        justify-content: space-between;
+        margin-top: 12px;
+        width: 100%;
+    }
+
+    .sortSelect {
+        flex: 1;
+        max-width: 100%;
+    }
+
+    .searchInput :global(.ant-input-search-button) {
+        height: 44px !important;
+        width: 44px !important;
+    }
+
+    .sortSelect :global(.ant-select-selector) {
+        height: 44px !important;
+    }
+
+    .sortSelect :global(.ant-select-selection-item) {
+        line-height: 44px !important;
+    }
+}
+
+/* Small Mobile */
 @media (max-width: 480px) {
     .filterSection {
         padding: 12px;
+    }
+
+    .filterIcon {
+        display: none; /* Ẩn icon trên mobile nhỏ */
+    }
+
+    .searchInput :global(.ant-input) {
+        font-size: 14px;
+    }
+
+    .sortSelect :global(.ant-select-selector) {
+        font-size: 14px;
     }
 }

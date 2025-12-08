@@ -31,7 +31,7 @@ const ExamDetail: React.FC = () => {
     if (error) return <div className={styles.loadingContainer}><Alert message="Lỗi tải đề thi" description={error} type="error" showIcon /></div>;
     if (!exam || !currentQ) return <div className={styles.loadingContainer}><Empty description="Không tìm thấy đề thi." /></div>;
 
-    const progress = (answeredCount / totalQuestions) * 100;
+    const progress = Number(((answeredCount / totalQuestions) * 100).toFixed(1));
 
     return (
         <div className={styles.examContainer}>
@@ -157,7 +157,7 @@ const ExamDetail: React.FC = () => {
                                     </Space>
                                     <Progress
                                         percent={progress}
-                                        strokeColor={{ '0%': '#667eea', '100%': '#764ba2' }}
+                                       strokeColor={{ '0%': '#b7eb8f',   '100%': '#389e0d'  }}
                                         strokeWidth={8} style={{ margin: '8px 0' }}
                                     />
                                 </div>

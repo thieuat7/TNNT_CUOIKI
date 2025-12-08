@@ -71,7 +71,7 @@ const AppHeader: React.FC = () => {
                     </nav>
 
                     {/* Auth Section */}
-                    <Space size="middle" className={styles.authSection}>
+                    <Space size="large" className={styles.authSection}>
                         {isAuthenticated && isValidUser ? (
                             <Dropdown 
                                 menu={{ items: userMenuItems }} 
@@ -84,7 +84,7 @@ const AppHeader: React.FC = () => {
                                         <Text 
                                             className={styles.userName}
                                             style={{
-                                                fontSize: '14px',
+                                                fontSize: '15px',
                                                 fontWeight: 600,
                                                 color: '#1f2937',
                                                 lineHeight: '20px',
@@ -99,7 +99,7 @@ const AppHeader: React.FC = () => {
                                                 className={styles.userRole} 
                                                 type="secondary"
                                                 style={{
-                                                    fontSize: '12px',
+                                                    fontSize: '13px',
                                                     color: '#6b7280',
                                                     lineHeight: '16px',
                                                     display: 'block'
@@ -115,12 +115,12 @@ const AppHeader: React.FC = () => {
                                         offset={[-4, 32]}
                                     >
                                         <Avatar 
-                                            size={40}
+                                            size={42}
                                             style={{ 
-                                                backgroundColor: '#667eea',
+                                                backgroundColor: '#059669',
                                                 cursor: 'pointer',
                                                 border: '2px solid #fff',
-                                                boxShadow: '0 2px 8px rgba(102, 126, 234, 0.3)'
+                                                boxShadow: '0 2px 8px rgba(5, 150, 105, 0.25)'
                                             }} 
                                             icon={<UserOutlined />}
                                         />
@@ -133,6 +133,7 @@ const AppHeader: React.FC = () => {
                                     className={styles.loginBtn}
                                     onClick={() => navigate('/login')} 
                                     icon={<LoginOutlined />}
+                                    size="large"
                                 >
                                     Đăng nhập
                                 </Button>
@@ -141,6 +142,7 @@ const AppHeader: React.FC = () => {
                                     className={styles.registerBtn}
                                     onClick={() => navigate('/register')} 
                                     icon={<UserAddOutlined />}
+                                    size="large"
                                 >
                                     Đăng ký
                                 </Button>
@@ -175,7 +177,7 @@ const AppHeader: React.FC = () => {
                         <div className={styles.drawerUserSection}>
                             <Avatar 
                                 size={64}
-                                style={{ backgroundColor: '#667eea' }} 
+                                style={{ backgroundColor: '#059669' }} 
                                 icon={<UserOutlined />}
                             />
                             <Text 

@@ -1,247 +1,346 @@
+/* --- TRANG TỔNG THỂ --- */
 .loginContainer {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* ĐỔI: Thay gradient đậm bằng màu xanh phấn cực nhạt, dịu mắt */
+  background-color: #ecfdf5; 
+  /* Có thể thêm pattern mờ nếu muốn, nhưng để trơn sẽ sạch hơn */
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
 }
 
 .loginContainer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  /* Pattern background giữ nguyên nhưng giảm opacity xuống cực thấp cho tinh tế */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23059669' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 .loginContent {
-    display: flex;
-    max-width: 1100px;
-    width: 100%;
-    background: #fff;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    position: relative;
-    z-index: 2;
+  display: flex;
+  max-width: 1000px; /* Thu gọn chiều rộng một chút cho gọn */
+  width: 100%;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  /* ĐỔI: Bóng đổ màu xanh nhạt thay vì màu đen, trông hiện đại hơn */
+  box-shadow: 0 20px 40px -10px rgba(5, 150, 105, 0.15);
+  position: relative;
+  z-index: 2;
+  border: 1px solid #eef2ff;
 }
 
-/* Branding Section */
+/* --- PHẦN BRANDING (BÊN TRÁI) --- */
 .brandingSection {
-    flex: 1;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
+  flex: 1;
+  /* ĐỔI: Gradient đầm hơn (Emerald 600 -> Emerald 800) thay vì màu Neon */
+  background: linear-gradient(160deg, #059669 0%, #047857 100%);
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  position: relative;
+}
+
+.brandingSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Pattern giữ nguyên */
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
 .brandingContent {
-    max-width: 400px;
+  max-width: 400px;
+  position: relative;
+  z-index: 1;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
 .logoIcon {
-    font-size: 48px;
+  font-size: 48px;
+  background: rgba(255, 255, 255, 0.15); /* Giảm độ trong suốt */
+  padding: 14px;
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .brandTitle {
-    color: #fff !important;
-    margin: 0 !important;
+  color: #fff !important;
+  margin: 0 !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .brandDescription {
-    font-size: 18px;
-    color: rgba(255, 255, 255, 0.9);
-    display: block;
-    margin-bottom: 40px;
-    line-height: 1.6;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9); /* Màu chữ dịu hơn chút */
+  display: block;
+  margin-bottom: 40px;
+  line-height: 1.6;
 }
 
 .features {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .featureItem {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
 }
 
 .featureIcon {
-    width: 32px;
-    height: 32px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    backdrop-filter: blur(10px);
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  backdrop-filter: blur(4px);
+  color: #fff;
 }
 
 .featureText {
-    font-size: 16px;
-    color: #fff;
+  font-size: 15px;
+  color: #fff;
+  font-weight: 500;
+  opacity: 0.95;
 }
 
-/* Form Section */
+/* --- PHẦN FORM (BÊN PHẢI) --- */
 .formSection {
-    flex: 1;
-    padding: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
 }
 
 .loginCard {
-    width: 100%;
-    max-width: 420px;
-    border: none;
-    box-shadow: none;
+  width: 100%;
+  max-width: 400px;
+  border: none;
+  box-shadow: none;
 }
 
 .cardHeader {
-    margin-bottom: 32px;
-    text-align: center;
+  margin-bottom: 36px;
+  text-align: center;
 }
 
 .formTitle {
-    color: #2d3748 !important;
-    margin-bottom: 8px !important;
+  color: #111827 !important; /* Đen xám dịu */
+  margin-bottom: 8px !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
 }
 
 .formSubtitle {
-    color: #718096;
-    font-size: 15px;
+  color: #6b7280; /* Xám trung tính */
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .inputIcon {
-    color: #667eea;
-    font-size: 16px;
+  color: #9ca3af; /* Icon màu xám nhạt, khi focus mới xanh */
+  font-size: 18px;
+  transition: color 0.3s;
 }
 
 .inputField {
-    height: 48px;
-    border-radius: 12px;
-    border: 2px solid #e2e8f0;
-    font-size: 15px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0; /* Viền mỏng, nhạt */
+  background-color: #f9fafb; /* Nền input hơi xám nhẹ */
+  font-size: 15px;
+  transition: all 0.3s ease;
 }
 
-.inputField:hover,
-.inputField:focus {
-    border-color: #667eea;
+.inputField:hover {
+  border-color: #cbd5e1;
+  background-color: #fff;
+}
+
+.inputField:focus, 
+.inputField:focus-within {
+  border-color: #059669; /* Xanh Emerald */
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1); /* Glow xanh rất nhạt */
+}
+/* Khi focus thì icon bên trong cũng xanh theo */
+.inputField:focus-within .inputIcon {
+    color: #059669;
+}
+
+.inputField :global(.ant-input) {
+  font-size: 15px;
+  background-color: transparent; /* Để ăn theo màu nền của wrapper */
 }
 
 .formOptions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.formOptions :global(.ant-checkbox-wrapper) {
+  font-size: 14px;
+  color: #64748b;
+}
+.formOptions :global(.ant-checkbox-checked .ant-checkbox-inner) {
+    background-color: #059669;
+    border-color: #059669;
 }
 
 .forgotLink {
-    color: #667eea;
-    font-weight: 500;
-    transition: color 0.3s ease;
+  color: #059669;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
 }
 
 .forgotLink:hover {
-    color: #764ba2;
+  color: #047857;
+  text-decoration: underline;
 }
 
 .submitButton {
-    height: 48px;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border: none;
-    margin-top: 8px;
+  height: 48px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  /* ĐỔI: Màu xanh đầm, không dùng gradient chói */
+  background: #059669; 
+  border: none;
+  margin-top: 8px;
+  box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2);
+  transition: all 0.3s ease;
 }
 
 .submitButton:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  background: #047857 !important; /* Đậm hơn khi hover */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 10px -2px rgba(5, 150, 105, 0.3);
+}
+
+.submitButton:active {
+  transform: translateY(0);
 }
 
 .dividerText {
-    color: #a0aec0;
-    font-size: 13px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 24px 0;
+  position: relative;
+}
+.dividerText::before,
+.dividerText::after {
+    /* Tạo đường kẻ ngang 2 bên chữ "Hoặc" cho đẹp */
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: #e2e8f0;
+    vertical-align: middle;
+    margin: 0 8px;
 }
 
 .registerSection {
-    text-align: center;
-    padding-top: 8px;
+  text-align: center;
+  padding-top: 20px;
+  margin-top: 10px;
 }
 
 .registerText {
-    color: #4a5568;
-    font-size: 15px;
+  color: #64748b;
+  font-size: 14px;
 }
 
 .registerLink {
-    color: #667eea;
-    font-weight: 600;
-    transition: color 0.3s ease;
+  color: #059669;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-left: 4px;
 }
 
 .registerLink:hover {
-    color: #764ba2;
+  color: #047857;
+  text-decoration: underline;
+}
+
+/* Loading State */
+.submitButton:global(.ant-btn-loading) {
+  opacity: 0.8;
 }
 
 /* Responsive */
 @media (max-width: 968px) {
-    .brandingSection {
-        display: none;
-    }
+  .brandingSection {
+    display: none;
+  }
 
-    .formSection {
-        padding: 40px 30px;
-    }
+  .formSection {
+    padding: 40px;
+  }
+  
+  .loginContent {
+      max-width: 450px; /* Khi chỉ còn 1 cột thì giới hạn chiều rộng */
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); /* Bóng nhẹ hơn */
+  }
 }
 
 @media (max-width: 576px) {
-    .loginContainer {
-        padding: 16px;
-    }
+  .loginContainer {
+    padding: 16px;
+    background-color: #fff; /* Trên mobile cho nền trắng luôn cho sạch */
+  }
 
-    .loginContent {
-        border-radius: 16px;
-    }
+  .loginContent {
+    box-shadow: none; /* Bỏ bóng trên mobile */
+    border: none;
+  }
 
-    .formSection {
-        padding: 30px 20px;
-    }
+  .formSection {
+    padding: 20px 0;
+  }
 
-    .cardHeader {
-        margin-bottom: 24px;
-    }
+  .cardHeader {
+    margin-bottom: 24px;
+    text-align: left; /* Mobile thường căn trái dễ đọc hơn */
+  }
 
-    .formTitle {
-        font-size: 22px !important;
-    }
-
-    .inputField {
-        height: 44px;
-    }
-
-    .submitButton {
-        height: 44px;
-    }
+  .formTitle {
+    font-size: 24px !important;
+  }
 }

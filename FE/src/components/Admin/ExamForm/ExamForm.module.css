@@ -1,17 +1,28 @@
 /* Form Container */
 .formCard {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
 }
 
 /* Section Titles */
 .sectionTitle {
+  color: #1f2937;
   font-size: 18px;
-  font-weight: 600;
-  color: #262626;
-  margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #f0f0f0;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionTitle::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  border-radius: 2px;
 }
 
 /* Config Row (Grid Layout) */
@@ -30,7 +41,15 @@
 .switchLabel {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.switchLabel :global(.ant-switch-checked) {
+  background: #059669 !important;
 }
 
 /* Structure Rule Card */
@@ -49,19 +68,125 @@
 
 /* Button Styles */
 .submitButton {
-  min-width: 120px;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25) !important;
+  transition: all 0.3s ease !important;
+  height: 44px !important;
+  padding: 0 28px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+}
+
+.submitButton:hover {
+  background: linear-gradient(135deg, #047857 0%, #059669 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35) !important;
+}
+
+.submitButton:disabled {
+  background: #e2e8f0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: not-allowed !important;
+  opacity: 0.6 !important;
 }
 
 .resetButton {
-  min-width: 100px;
+  border: 1.5px solid #059669 !important;
+  color: #059669 !important;
+  background: transparent !important;
+  height: 44px !important;
+  padding: 0 28px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  transition: all 0.3s ease !important;
+}
+
+.resetButton:hover {
+  background: rgba(5, 150, 105, 0.05) !important;
+  border-color: #047857 !important;
+  color: #047857 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.15) !important;
+}
+
+.resetButton:disabled {
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  background: transparent !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 0.6 !important;
+}
+
+/* Form Section Spacing */
+.formSection {
+  margin-bottom: 24px;
+}
+
+/* Custom Alert Styles */
+.infoAlert {
+  border-radius: 10px !important;
+  border: 1px solid #d1fae5 !important;
+  background: #f0fdf4 !important;
+}
+
+.infoAlert :global(.ant-alert-icon) {
+  color: #059669 !important;
+}
+
+.infoAlert :global(.ant-alert-message) {
+  color: #1f2937 !important;
+  font-weight: 600 !important;
+}
+
+.infoAlert :global(.ant-alert-description) {
+  color: #475569 !important;
+}
+
+/* Advanced Structure Section */
+.structureList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.addRuleButton {
+  border: 2px dashed #cbd5e1 !important;
+  color: #475569 !important;
+  transition: all 0.3s ease !important;
+}
+
+.addRuleButton:hover {
+  border-color: #059669 !important;
+  color: #059669 !important;
+  background: rgba(5, 150, 105, 0.03) !important;
+}
+
+/* Example List */
+.exampleList {
+  margin: 8px 0;
+  padding-left: 20px;
+  color: #475569;
+}
+
+.exampleList li {
+  margin-bottom: 6px;
+  line-height: 1.6;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .configRow {
-    grid-template-columns: 1fr;
+  .submitButton,
+  .resetButton {
+    width: 100%;
+    height: 48px !important;
   }
-  
+
   .sectionTitle {
     font-size: 16px;
   }
@@ -72,41 +197,4 @@
   position: relative;
   opacity: 0.6;
   pointer-events: none;
-}
-
-/* Form Section Spacing */
-.formSection {
-  margin-bottom: 24px;
-}
-
-/* Custom Alert Styles */
-.infoAlert {
-  border-radius: 6px;
-  margin-bottom: 24px;
-}
-
-/* Advanced Structure Section */
-.structureList {
-  margin-top: 16px;
-}
-
-.addRuleButton {
-  border-style: dashed;
-  border-width: 2px;
-}
-
-.addRuleButton:hover {
-  border-color: #1890ff;
-  color: #1890ff;
-}
-
-/* Example List */
-.exampleList {
-  margin: 0;
-  padding-left: 20px;
-  line-height: 1.8;
-}
-
-.exampleList li {
-  color: #52c41a;
 }

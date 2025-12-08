@@ -38,7 +38,7 @@ const ScoreProgressChart: React.FC<ScoreProgressChartProps> = ({ data, loading }
             <Line
               type="monotone"
               dataKey="score"
-              stroke="#667eea"
+              stroke="#1e763fff"
               strokeWidth={3}
               name="Điểm số"
             />

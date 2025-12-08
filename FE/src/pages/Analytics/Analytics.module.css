@@ -1,6 +1,6 @@
 .container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
   padding: 40px 20px;
   position: relative;
   overflow: hidden;
@@ -14,9 +14,11 @@
   right: 0;
   bottom: 0;
   background: 
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
     radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
     radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
   pointer-events: none;
+  opacity: 0.3;
 }
 
 .wrapper {
@@ -32,43 +34,49 @@
 
 .statCard {
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  border: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
   transition: all 0.3s ease;
   animation: fadeInUp 0.6s ease-out;
 }
 
 .statCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.15);
+  border-color: #059669;
 }
 
 .subjectCard,
 .achievementCard {
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-  border: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
   margin-bottom: 16px;
   animation: fadeInUp 0.6s ease-out;
 }
 
 .subjectCard :global(.ant-card-head),
 .achievementCard :global(.ant-card-head) {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-  border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border-bottom: 1px solid rgba(5, 150, 105, 0.15);
   font-weight: 600;
+  border-radius: 20px 20px 0 0;
 }
 
 .subjectItem {
   border-radius: 12px;
   transition: all 0.3s ease;
-  border: 1px solid rgba(102, 126, 234, 0.2);
+  border: 1px solid rgba(5, 150, 105, 0.15);
+  padding: 16px;
+  background: #ffffff;
 }
 
 .subjectItem:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
-  border-color: #667eea;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.15);
+  border-color: #059669;
 }
 
 .subjectHeader {
@@ -81,9 +89,13 @@
 .improvement {
   display: flex;
   align-items: center;
-  padding: 8px;
-  background: rgba(82, 196, 26, 0.1);
+  gap: 4px;
+  padding: 6px 12px;
+  background: rgba(16, 185, 129, 0.1);
   border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #059669;
 }
 
 .achievementItem {
@@ -91,55 +103,98 @@
   border-radius: 16px;
   transition: all 0.3s ease;
   border: 2px solid transparent;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.03) 0%, rgba(16, 185, 129, 0.03) 100%);
+  padding: 20px;
 }
 
 .achievementItem:hover {
   transform: translateY(-4px);
-  border-color: #667eea;
-  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+  border-color: #059669;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.15);
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
 }
 
 .achievementItem.locked {
   opacity: 0.5;
   filter: grayscale(1);
   cursor: not-allowed;
+  background: #f8fafc;
 }
 
 .achievementItem.locked:hover {
   transform: none;
   border-color: transparent;
   box-shadow: none;
+  background: #f8fafc;
 }
 
 .achievementIcon {
-  width: 60px;
-  height: 60px;
-  margin: 16px auto 12px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 28px;
   color: white;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+  transition: all 0.3s ease;
+}
+
+.achievementItem:hover .achievementIcon {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+}
+
+.achievementItem.locked .achievementIcon {
+  background: #cbd5e1;
+  box-shadow: none;
 }
 
 .achievementTitle {
-  margin: 8px 0 !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
+  margin: 12px 0 8px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #1f2937 !important;
 }
 
 .achievementDesc {
-  font-size: 12px;
+  font-size: 13px;
+  color: #64748b;
   margin-bottom: 8px !important;
-  min-height: 36px;
+  min-height: 40px;
+  line-height: 1.5;
 }
 
 .filterBar {
   margin-bottom: 24px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Statistic customization */
+:global(.ant-statistic-title) {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+:global(.ant-statistic-content) {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+/* Progress bar customization */
+:global(.ant-progress-bg) {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+}
+
+:global(.ant-progress-success-bg) {
+  background: #10b981 !important;
 }
 
 /* Animation delays */
@@ -160,6 +215,12 @@
 }
 
 /* Responsive */
+@media (max-width: 992px) {
+  .wrapper {
+    padding: 0 12px;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 20px 12px;
@@ -172,9 +233,30 @@
   }
 
   .achievementIcon {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+  }
+
+  .achievementTitle {
+    font-size: 14px !important;
+  }
+
+  .achievementDesc {
+    font-size: 12px;
+    min-height: 36px;
+  }
+
+  .filterBar {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .achievementIcon {
     width: 50px;
     height: 50px;
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .achievementTitle {
@@ -207,4 +289,13 @@
   width: 8px;
   height: 8px;
   box-shadow: 0 0 0 2px #fff;
+}
+
+/* Card actions */
+.subjectCard :global(.ant-card-actions) {
+  border-top: 1px solid rgba(5, 150, 105, 0.1);
+}
+
+.achievementCard :global(.ant-card-actions) {
+  border-top: 1px solid rgba(5, 150, 105, 0.1);
 }

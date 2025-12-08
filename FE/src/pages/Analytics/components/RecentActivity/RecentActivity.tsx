@@ -25,7 +25,7 @@ const RecentActivity: React.FC<RecentActivityProps> = ({ data, loading, getScore
       {loading ? <Spin /> : data.length > 0 ? (
         <Timeline>
           {data.map((activity) => (
-            <Timeline.Item key={activity.id} dot={<FileTextOutlined style={{ color: '#1890ff' }} />}>
+            <Timeline.Item key={activity.id} dot={<FileTextOutlined style={{ color: '#2dd4bf' }} />}>
               <Text strong>{activity.exam.name}</Text>
               <br />
               <Text type="secondary" style={{ fontSize: '12px' }}>

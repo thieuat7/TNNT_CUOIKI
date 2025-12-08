@@ -1,228 +1,216 @@
 import React from 'react';
 import {
- Modal,
- Spin,
- Empty,
- Button,
- Progress,
- Row,
- Col,
- Descriptions,
- Tag,
- Radio,
- Card,
- Typography,
- Alert
+    Modal,
+    Spin,
+    Empty,
+    Button,
+    Progress,
+    Row,
+    Col,
+    Descriptions,
+    Tag,
+    Radio,
+    Card,
+    Typography,
+    Alert
 } from 'antd';
-import { 
-    CheckCircleOutlined, 
-    CloseCircleOutlined, 
-    ClockCircleOutlined, 
+import {
+    CheckCircleOutlined,
+    CloseCircleOutlined,
+    ClockCircleOutlined,
     CalendarOutlined,
     FileDoneOutlined,
     ReadOutlined
 } from '@ant-design/icons';
 
-// 1. IMPORT CÁC INTERFACE CẦN THIẾT
-// (Đảm bảo đường dẫn này khớp với cấu trúc dự án của bạn)
-import { 
-    ExamResultDetail, 
-    QuestionDetail, 
-    Choice 
-} from '@app-types/resultDetail'; 
+// Import CSS Module
+import styles from './ViewDetailModal.module.css';
 
-const { Title, Text } = Typography;
+import {
+    ExamResultDetail,
+    QuestionDetail,
+    Choice
+} from '@app-types/resultDetail';
 
-// 2. ĐỊNH NGHĨA PROPS CHO MODAL
+const { Text } = Typography;
+
 interface ViewDetailModalProps {
- visible: boolean;
- loading: boolean;
- detail: ExamResultDetail | null; // Dữ liệu chi tiết từ hook
- error: string | null;            // Lỗi từ hook
- onClose: () => void;
- getScoreColor: (score: number) => string;
+    visible: boolean;
+    loading: boolean;
+    detail: ExamResultDetail | null;
+    error: string | null;
+    onClose: () => void;
+    getScoreColor: (score: number) => string;
 }
 
-// === CÁC HÀM TIỆN ÍCH (HELPER FUNCTIONS) ===
-
-// Chuyển đổi giây sang "phút:giây"
 const formatTime = (totalSeconds: number) => {
- const minutes = Math.floor(totalSeconds / 60);
- const seconds = (totalSeconds % 60).toString().padStart(2, '0');
- return `${minutes}:${seconds}`;
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+    return `${minutes}:${seconds}`;
 };
 
-// Định dạng ngày
 const formatDate = (dateString: string) => {
- return new Date(dateString).toLocaleDateString('vi-VN', {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit'
- });
+    return new Date(dateString).toLocaleDateString('vi-VN', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
 };
 
-// ============================================
-// COMPONENT VIEW DETAIL MODAL
-// ============================================
 const ViewDetailModal: React.FC<ViewDetailModalProps> = ({
- visible,
- loading,
- detail,
- error,
- onClose,
- getScoreColor,
+    visible,
+    loading,
+    detail,
+    error,
+    onClose,
+    getScoreColor,
 }) => {
 
- // === HÀM RENDER NỘI DUNG CHÍNH ===
- const renderContent = () => {
-  // --- Trạng thái 1: Đang tải ---
-  if (loading) {
-   return (
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: 400 }}>
-     <Spin size="large" />
-    </div>
-   );
-  }
+    const renderContent = () => {
+        if (loading) {
+            return (
+                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: 400 }}>
+                    <Spin size="large" tip="Đang tải chi tiết..." />
+                </div>
+            );
+        }
 
-  // --- Trạng thái 2: Có lỗi ---
-  if (error) {
-   return (
-    <Alert
-     message="Không thể tải chi tiết"
-     description={error}
-     type="error"
-     showIcon
-     style={{ margin: 20 }}
-    />
-   );
-  }
+        if (error) {
+            return (
+                <Alert
+                    message="Không thể tải chi tiết"
+                    description={error}
+                    type="error"
+                    showIcon
+                    style={{ margin: 20 }}
+                />
+            );
+        }
 
-  // --- Trạng thái 3: Không có dữ liệu (nhưng không lỗi) ---
-  if (!detail) {
-   return (
-    <Empty description="Không tìm thấy dữ liệu chi tiết" style={{ marginTop: 50 }} />
-   );
-  }
-    
-  // --- Trạng thái 4: Tải thành công (Hiển thị dữ liệu) ---
-  return (
-   <div>
-    {/* PHẦN 1: TÓM TẮT KẾT QUẢ */}
-    <Row gutter={[16, 16]} align="middle">
-     {/* Cột điểm số (Progress) */}
-     <Col xs={24} sm={6} style={{ textAlign: 'center' }}>
-      <Progress
-       type="circle"
-       percent={detail.percentage}
-       width={120}
-       format={() => (
-        <span style={{ color: getScoreColor(detail.score), fontSize: '24px', fontWeight: 'bold' }}>
-         {detail.score}
-        </span>
-       )}
-       strokeColor={getScoreColor(detail.score)}
-      />
-     </Col>
+        if (!detail) {
+            return (
+                <Empty description="Không tìm thấy dữ liệu chi tiết" style={{ marginTop: 50 }} />
+            );
+        }
 
-     {/* Cột thông tin chi tiết (Descriptions) */}
-     <Col xs={24} sm={18}>
-      <Descriptions bordered column={2} size="small">
-       <Descriptions.Item label={<><ReadOutlined /> Môn học</>} span={2}>
-                    <Text strong>{detail.exam.subject}</Text>
-                </Descriptions.Item>
-       <Descriptions.Item label={<><FileDoneOutlined /> Kết quả</>} span={1}>
-        <Tag color={detail.percentage >= 50 ? 'success' : 'error'}>
-         {detail.correctCount} / {detail.totalQuestions}
-        </Tag>
-       </Descriptions.Item>
-       <Descriptions.Item label={<><ClockCircleOutlined /> Thời gian</>} span={1}>
-        {formatTime(detail.timeTaken)}
-       </Descriptions.Item>
-       <Descriptions.Item label={<><CalendarOutlined /> Ngày thi</>} span={2}>
-        {formatDate(detail.dateTaken)}
-       </Descriptions.Item>
-      </Descriptions>
-     </Col>
-    </Row>
+        return (
+            <div>
+                {/* PHẦN 1: TÓM TẮT KẾT QUẢ (Có background xám nhạt bao quanh) */}
+                <div className={styles.statsSection}>
+                    <Row gutter={[24, 24]} align="middle">
+                        <Col xs={24} sm={6} style={{ textAlign: 'center' }}>
+                            <Progress
+                                type="circle"
+                                percent={detail.percentage}
+                                width={100}
+                                format={() => (
+                                    <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
+                                        <span style={{ color: getScoreColor(detail.score), fontSize: '28px', fontWeight: 'bold' }}>
+                                            {detail.score}
+                                        </span>
+                                        <span style={{ fontSize: '12px', color: '#94a3b8', marginTop: 4 }}>Điểm</span>
+                                    </div>
+                                )}
+                                strokeColor={getScoreColor(detail.score)}
+                                strokeWidth={8}
+                            />
+                        </Col>
 
-    <Title level={4} style={{ marginTop: 24, borderTop: '1px solid #f0f0f0', paddingTop: 24 }}>
-     Chi tiết câu trả lời
-    </Title>
-        
-    {/* PHẦN 2: DANH SÁCH CÂU HỎI */}
-        <div style={{ maxHeight: '50vh', overflowY: 'auto', padding: '8px' }}>
-    {detail.questions.map((q: QuestionDetail, index: number) => (
-     <Card 
-            key={q.question.id} 
-            type="inner" 
-            style={{ marginBottom: 16 }}
-            title={
-                <Text>
-                    <Tag color={q.isCorrect ? 'green' : 'red'} style={{fontWeight: 'bold'}}>
-                        Câu {index + 1}
-                    </Tag> 
-                    {q.question.content}
-                </Text>
-            }
-          >
-      <Radio.Group 
-              value={q.userAnswer.id} // Đặt giá trị là câu trả lời của người dùng
-              disabled // Không cho phép thay đổi
-              style={{ width: '100%' }}
-            >
-       <Row gutter={[8, 8]}>
-        {q.allChoices.map((choice: Choice) => (
-         <Col span={24} key={choice.id}>
-          <Radio value={choice.id}>
-           {choice.content}
-           
-           {/* Gắn tag "Đáp án đúng" */}
-           {choice.isCorrect && (
-            <Tag color="green" style={{ marginLeft: 8 }} icon={<CheckCircleOutlined />}>
-             Đáp án đúng
-            </Tag>
-           )}
-                        
-           {/* Gắn tag "Bạn đã chọn" (nếu sai) */}
-           {!choice.isCorrect && choice.id === q.userAnswer.id && (
-            <Tag color="red" style={{ marginLeft: 8 }} icon={<CloseCircleOutlined />}>
-             Bạn đã chọn
-            </Tag>
-           )}
-          </Radio>
-         </Col>
-        ))}
-       </Row>
-      </Radio.Group>
-     </Card>
-    ))}
-        </div>
-   </div>
-  );
- };
+                        <Col xs={24} sm={18}>
+                            <Descriptions column={{ xxl: 2, xl: 2, lg: 2, md: 1, sm: 1, xs: 1 }} size="small">
+                                <Descriptions.Item label={<><ReadOutlined /> Môn thi</>}>
+                                    <Text strong>{detail.exam.subject}</Text>
+                                </Descriptions.Item>
+                                <Descriptions.Item label={<><FileDoneOutlined /> Kết quả</>}>
+                                    <Tag color={detail.percentage >= 50 ? 'success' : 'error'}>
+                                        {detail.correctCount} / {detail.totalQuestions} câu đúng
+                                    </Tag>
+                                </Descriptions.Item>
+                                <Descriptions.Item label={<><ClockCircleOutlined /> Thời gian làm</>}>
+                                    {formatTime(detail.timeTaken)}
+                                </Descriptions.Item>
+                                <Descriptions.Item label={<><CalendarOutlined /> Ngày thi</>}>
+                                    {formatDate(detail.dateTaken)}
+                                </Descriptions.Item>
+                            </Descriptions>
+                        </Col>
+                    </Row>
+                </div>
 
- // === RENDER MODAL CHÍNH ===
- return (
-  <Modal
-   title={
-    <Title level={4} style={{ margin: 0 }}>
-     Chi tiết bài thi: {loading ? "Đang tải..." : (detail?.exam.name || "Không rõ")}
-    </Title>
-   }
-   visible={visible}
-   onCancel={onClose}
-   width={1000} // Tăng chiều rộng modal để xem câu hỏi
-   footer={[
-    <Button key="close" type="primary" onClick={onClose}>
-     Đóng
-    </Button>,
-   ]}
-  >
-   {renderContent()}
-  </Modal>
- );
+                <div className={styles.sectionTitle}>
+                    Chi tiết câu trả lời
+                </div>
+
+                {/* PHẦN 2: DANH SÁCH CÂU HỎI */}
+                <div className={styles.questionList}>
+                    {detail.questions.map((q: QuestionDetail, index: number) => (
+                        <Card
+                            key={q.question.id}
+                            type="inner"
+                            className={styles.questionCard}
+                            title={
+                                <>
+                                    <Tag className={styles.questionIndex} color={q.isCorrect ? 'green' : 'red'}>
+                                        Câu {index + 1}
+                                    </Tag>
+                                    <span dangerouslySetInnerHTML={{ __html: q.question.content }} />
+                                </>
+                            }
+                        >
+                            <Radio.Group
+                                value={q.userAnswer.id}
+                                disabled
+                                style={{ width: '100%' }}
+                            >
+                                <Row gutter={[8, 12]}>
+                                    {q.allChoices.map((choice: Choice) => (
+                                        <Col span={24} key={choice.id}>
+                                            <Radio value={choice.id}>
+                                                {choice.content}
+
+                                                {/* Logic hiển thị Tag Đáp án */}
+                                                {choice.isCorrect && (
+                                                    <Tag color="#d1fae5" className={styles.resultTag} style={{ color: '#059669', marginLeft: 8 }} icon={<CheckCircleOutlined />}>
+                                                        Đáp án đúng
+                                                    </Tag>
+                                                )}
+
+                                                {!choice.isCorrect && choice.id === q.userAnswer.id && (
+                                                    <Tag color="#fee2e2" className={styles.resultTag} style={{ color: '#ef4444', marginLeft: 8 }} icon={<CloseCircleOutlined />}>
+                                                        Bạn chọn sai
+                                                    </Tag>
+                                                )}
+                                            </Radio>
+                                        </Col>
+                                    ))}
+                                </Row>
+                            </Radio.Group>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+        );
+    };
+
+    return (
+        <Modal
+            title={`Kết quả: ${loading ? "Đang tải..." : (detail?.exam.name || "Chi tiết bài thi")}`}
+            open={visible} // Antd v5 dùng 'open', v4 dùng 'visible'
+            onCancel={onClose}
+            width={900}
+            centered
+            className={styles.detailModal}
+            footer={[
+                <Button key="close" type="primary" onClick={onClose} className={styles.closeButton}>
+                    Đóng
+                </Button>,
+            ]}
+        >
+            {renderContent()}
+        </Modal>
+    );
 };
 
 export default ViewDetailModal;

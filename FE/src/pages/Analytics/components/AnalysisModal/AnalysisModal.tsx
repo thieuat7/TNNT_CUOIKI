@@ -1,12 +1,12 @@
 // src/components/AnalysisModal/AnalysisModal.tsx
 
 import React from 'react';
-// 1. Import Row, Col, và Divider
-import { Modal, Spin, Empty, Typography, Row, Col, Divider } from 'antd'; 
+import { Modal, Spin, Empty, Typography, Row, Col, Divider } from 'antd';
 import { BarChartOutlined } from '@ant-design/icons';
 import AnalysisSummaryCard from '@components/AnalysisSummaryCard/AnalysisSummaryCard';
-// 2. Import component biểu đồ mới
-import StatisticsCharts from '@components/StatisticsCharts/StatisticsCharts'; 
+import StatisticsCharts from '@components/StatisticsCharts/StatisticsCharts';
+
+// Import CSS Module
 import styles from './AnalysisModal.module.css';
 
 import { ISummary } from '@app-types/analysis';
@@ -28,55 +28,63 @@ const AnalysisModal: React.FC<AnalysisModalProps> = ({
   analysisData,
   onClose,
 }) => {
-  // Lấy chuỗi nhận xét (giữ nguyên)
   const analysisString = analysisData?.analysis?.messages
     ? analysisData.analysis.messages.join('\n\n')
     : '';
 
   return (
     <Modal
+      // 1. Gắn class CSS cho Modal
+      className={styles.analysisModal}
+      
       title={
         <Title level={4} style={{ margin: 0 }}>
-          <BarChartOutlined style={{ marginRight: 8, color: '#1890ff' }} />
+          {/* 2. Đổi màu icon sang xanh ngọc (#059669) */}
+          <BarChartOutlined style={{ marginRight: 8, color: '#059669' }} />
           Đánh giá Năng lực Chi tiết
         </Title>
       }
       open={visible}
       onCancel={onClose}
       footer={null}
-      // 3. Tăng chiều rộng Modal để chứa cả 2 cột
-      width={1200} 
+      width={1200}
+      centered // Căn giữa màn hình
     >
       {loading && (
-        <div className={styles.loadingContainer} style={{ minHeight: '400px' }}>
-          <Spin tip="Đang tải phân tích..." />
+        <div className={styles.loadingContainer}>
+          <Spin tip="Đang tải phân tích..." size="large" />
         </div>
       )}
 
       {error && !loading && (
-        <div style={{ padding: '32px 0' }}>
+        <div style={{ padding: '32px 0', textAlign: 'center' }}>
           <Empty description={<Text type="danger">Lỗi: {error}</Text>} />
         </div>
       )}
 
-      {/* 4. Chia layout 2 cột khi có dữ liệu */}
       {analysisData && !loading && (
-        <Row gutter={[24, 24]}>
+        <Row gutter={[32, 24]}> {/* Tăng gutter để khoảng cách thoáng hơn */}
+          
           {/* CỘT TRÁI: BIỂU ĐỒ THỐNG KÊ */}
           <Col xs={24} lg={14}>
-            <Title level={4} style={{ marginTop: 0 }}>
+            {/* 3. Thêm class style cho tiêu đề */}
+            <Title level={4} className={styles.sectionTitle}>
               Thống kê điểm yếu
             </Title>
             <StatisticsCharts statistics={analysisData.statistics} />
           </Col>
 
-          {/* Dấu gạch phân cách (cho đẹp) */}
-          <Col xs={24} lg={1}>
-            <Divider type="vertical" style={{ height: '100%' }} />
+          {/* Dấu gạch phân cách */}
+          <Col xs={0} lg={1} className={styles.dividerCol}>
+            <Divider type="vertical" />
           </Col>
 
-          {/* CỘT PHẢI: NHẬN XÉT (component cũ) */}
+          {/* CỘT PHẢI: NHẬN XÉT */}
           <Col xs={24} lg={9}>
+             {/* Có thể thêm tiêu đề cột phải nếu muốn cân đối */}
+             <Title level={4} className={styles.sectionTitle}>
+              Nhận xét tổng quan
+            </Title>
             <AnalysisSummaryCard analysis={analysisString} />
           </Col>
         </Row>

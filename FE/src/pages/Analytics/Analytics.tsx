@@ -42,6 +42,8 @@ const Analytics: React.FC = () => {
 
  const { isAuthenticated, currentUser, loading: authLoading } = useAuth();
  const { results: historyData, loading: resultsLoading, error: resultsError } = useResult();
+ // 💡 TÍNH TOÁN SỐ LƯỢNG BÀI LÀM
+const totalExamsTaken = historyData ? historyData.length : 0;
  
  // State cho modal Phân tích (Giữ nguyên)
  const [selectedResultId, setSelectedResultId] = useState<string | number | null>(null);
@@ -98,7 +100,6 @@ const Analytics: React.FC = () => {
     }
   }, [detailError]);
 
-  // (Giữ nguyên các hàm: getScoreColor, handleCloseAnalysisModal, handleOpenAnalysis)
  const getScoreColor = (score: number) => {
   if (score >= 8) return '#52c41a';
   if (score >= 5) return '#faad14';
@@ -131,7 +132,11 @@ const Analytics: React.FC = () => {
   <div className={styles.container}>
    <div className={styles.wrapper}>
     {/* Header với UserProfileCard component */}
-    <UserProfileCard user={currentUser} isAuthenticated={isAuthenticated} />
+    <UserProfileCard user={currentUser} 
+    isAuthenticated={isAuthenticated} 
+    totalExams={totalExamsTaken}
+
+    />
         
         <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
      <Col xs={24} lg={16}>
@@ -151,7 +156,7 @@ const Analytics: React.FC = () => {
      loading={resultsLoading}
      error={resultsError}
      getScoreColor={getScoreColor}
-     onViewDetail={handleViewDetail} // <== Đã được cập nhật
+     onViewDetail={handleViewDetail} 
      onViewAnalysis={handleOpenAnalysis}
     />
 

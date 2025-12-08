@@ -1,28 +1,48 @@
 .aboutContainer {
     min-height: 100vh;
-    background: #f5f7fa;
+    background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
 }
 
 .heroSection {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #064E3B 0%, #059669 100%);
     padding: 80px 40px;
     text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.heroSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
 }
 
 .heroContent {
     max-width: 800px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
 }
 
 .heroTitle {
     color: #fff !important;
     font-size: 48px !important;
+    font-weight: 800 !important;
     margin-bottom: 16px !important;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .heroDescription {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: rgba(255, 255, 255, 0.95) !important;
     font-size: 20px !important;
+    line-height: 1.6;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .contentWrapper {
@@ -37,46 +57,92 @@
 
 .sectionTitle {
     text-align: center;
-    margin-bottom: 40px !important;
-    color: #2d3748 !important;
+    margin-bottom: 48px !important;
+    color: #1f2937 !important;
+    font-size: 36px !important;
+    font-weight: 700 !important;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.sectionTitle::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    border-radius: 2px;
 }
 
 .introCard,
 .timelineCard,
 .teamCard {
     border-radius: 16px !important;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
-    border: none !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.introCard:hover,
+.timelineCard:hover,
+.teamCard:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(-4px);
 }
 
 .paragraph {
     font-size: 16px !important;
     line-height: 1.8 !important;
-    color: #4a5568 !important;
+    color: #475569 !important;
     margin-bottom: 16px !important;
 }
 
 .featureCard {
     text-align: center;
     border-radius: 16px !important;
-    border: none !important;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
-    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     height: 100%;
+    background: #ffffff;
+    padding: 32px 24px;
 }
 
 .featureCard:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(-12px);
+    box-shadow: 0 12px 32px rgba(5, 150, 105, 0.15) !important;
+    border-color: #059669 !important;
 }
 
 .featureIcon {
-    font-size: 48px;
-    margin-bottom: 16px;
+    font-size: 56px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+}
+
+.featureCard:hover .featureIcon {
+    transform: scale(1.1);
 }
 
 .featureCard h4 {
-    margin: 12px 0 !important;
+    margin: 16px 0 12px !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+}
+
+.featureCard p {
+    color: #64748b !important;
+    line-height: 1.7 !important;
 }
 
 .missionList {
@@ -85,50 +151,195 @@
 
 .missionItem {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.missionItem:hover {
+    background: #f0fdf4;
+    transform: translateX(8px);
 }
 
 .missionIcon {
-    color: #faad14;
-    font-size: 20px;
+    color: #059669;
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.missionItem :global(.ant-list-item-meta-title) {
+    color: #1f2937 !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+}
+
+.missionItem :global(.ant-list-item-meta-description) {
+    color: #64748b !important;
+    line-height: 1.7 !important;
 }
 
 .statsCard {
     border-radius: 16px !important;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
     border: none !important;
-    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3) !important;
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.3) !important;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 24px !important;
+}
+
+.statsCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+}
+
+.statsCard :global(.ant-card-body) {
+    position: relative;
+    z-index: 1;
 }
 
 .statItem {
     text-align: center;
-    padding: 20px;
+    padding: 24px;
 }
 
 .statNumber {
     color: #fff !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 12px !important;
+    font-size: 48px !important;
+    font-weight: 800 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.statsCard .ant-typography {
-    color: rgba(255, 255, 255, 0.9) !important;
+.statsCard :global(.ant-typography) {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+}
+
+/* Timeline Customization */
+.timelineCard :global(.ant-timeline-item-head) {
+    background: #059669 !important;
+    border-color: #059669 !important;
+}
+
+.timelineCard :global(.ant-timeline-item-tail) {
+    border-left-color: #d1fae5 !important;
+}
+
+.timelineCard :global(.ant-timeline-item-content) {
+    margin-left: 32px;
+}
+
+/* Team Card Enhancements */
+.teamCard :global(.ant-list-item) {
+    padding: 20px !important;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.teamCard :global(.ant-list-item:hover) {
+    background: #f0fdf4;
+    transform: translateX(8px);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .contentWrapper {
+        padding: 48px 32px;
+    }
+
+    .sectionTitle {
+        font-size: 32px !important;
+    }
+
+    .featureCard {
+        padding: 28px 20px;
+    }
 }
 
 @media (max-width: 768px) {
     .heroSection {
-        padding: 60px 20px;
+        padding: 60px 24px;
     }
 
     .heroTitle {
-        font-size: 32px !important;
+        font-size: 36px !important;
+    }
+
+    .heroDescription {
+        font-size: 18px !important;
     }
 
     .contentWrapper {
-        padding: 40px 20px;
+        padding: 40px 24px;
     }
 
     .section {
         margin-bottom: 60px;
+    }
+
+    .sectionTitle {
+        font-size: 28px !important;
+        margin-bottom: 32px !important;
+    }
+
+    .featureCard {
+        padding: 24px 16px;
+    }
+
+    .featureIcon {
+        font-size: 48px;
+    }
+
+    .statNumber {
+        font-size: 40px !important;
+    }
+
+    .statsCard {
+        padding: 32px 16px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .heroSection {
+        padding: 48px 16px;
+    }
+
+    .heroTitle {
+        font-size: 28px !important;
+    }
+
+    .heroDescription {
+        font-size: 16px !important;
+    }
+
+    .contentWrapper {
+        padding: 32px 16px;
+    }
+
+    .sectionTitle {
+        font-size: 24px !important;
+    }
+
+    .featureIcon {
+        font-size: 40px;
+    }
+
+    .statNumber {
+        font-size: 36px !important;
+    }
+
+    .statItem {
+        padding: 16px;
     }
 }

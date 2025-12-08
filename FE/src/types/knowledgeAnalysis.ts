@@ -9,6 +9,7 @@ export interface ReviewQuestion {
   questionId: number;
   content: string;
   skill__skillName: string;
+  correctAnswer: string;
 }
 
 /**
@@ -80,6 +81,7 @@ export interface KnowledgeWeaknessReport {
   
   /** Đối tượng chứa tất cả phân tích chi tiết từ AI */
   aiAnalysis: AiAnalysis;
+  aiTextResult?: string;
   
   /** Danh sách các câu hỏi sai (lần cuối) */
   wrongQuestions: ReviewQuestion[];

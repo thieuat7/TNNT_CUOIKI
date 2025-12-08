@@ -1,36 +1,61 @@
+/* Container chính của Card */
 .activityCard {
   border-radius: 20px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
   border: none;
   margin-bottom: 16px;
   animation: fadeInUp 0.6s ease-out;
-  max-height: 400px;
-  overflow-y: auto;
+  
+  /* --- SỬA ĐỔI QUAN TRỌNG Ở ĐÂY --- */
+  height: 400px; /* Đặt chiều cao cố định thay vì max-height (hoặc giữ max-height nếu muốn co giãn) */
+  display: flex; /* Dùng Flexbox để chia layout */
+  flex-direction: column; /* Xếp dọc: Header trên, Body dưới */
+  overflow: hidden; /* Ẩn phần thừa để bo góc không bị đè */
 }
 
+/* Phần Header của Ant Design Card */
 .activityCard :global(.ant-card-head) {
   background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
   border-bottom: 1px solid rgba(102, 126, 234, 0.2);
   font-weight: 600;
+  flex-shrink: 0; /* Đảm bảo Header không bị co lại khi body dài */
+}
+
+/* Phần Nội dung (Body) của Ant Design Card */
+.activityCard :global(.ant-card-body) {
+  flex: 1; /* Chiếm toàn bộ không gian còn lại */
+  overflow-y: auto; /* Chỉ cuộn phần nội dung này thôi */
+  padding-right: 10px; /* Thêm chút khoảng cách để nội dung không dính sát thanh cuộn */
+  
+  /* Tùy chỉnh thanh cuộn CHO BODY */
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #c1c1c1 #f1f1f1;
 }
 
 .activityCard :global(.ant-timeline) {
   margin-top: 16px;
 }
 
-/* Scrollbar */
-.activityCard::-webkit-scrollbar {
+/* --- TÙY CHỈNH THANH CUỘN (CHROME/SAFARI/EDGE) --- */
+/* Lưu ý: Selector giờ đây nhắm vào ant-card-body chứ không phải activityCard */
+.activityCard :global(.ant-card-body)::-webkit-scrollbar {
   width: 6px;
 }
 
-.activityCard::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 10px;
+.activityCard :global(.ant-card-body)::-webkit-scrollbar-track {
+  background: transparent; /* Để nền trong suốt đẹp hơn */
+  margin-top: 4px; /* Cách header một chút */
+  margin-bottom: 4px; /* Cách đáy một chút */
 }
 
-.activityCard::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 10px;
+.activityCard :global(.ant-card-body)::-webkit-scrollbar-thumb {
+  background-color: #bfbfbf; /* Màu xám nhẹ */
+  border-radius: 10px; /* Bo tròn thanh cuộn */
+  transition: background-color 0.3s;
+}
+
+.activityCard :global(.ant-card-body)::-webkit-scrollbar-thumb:hover {
+  background-color: #999; /* Đậm hơn khi di chuột */
 }
 
 @keyframes fadeInUp {
@@ -49,5 +74,7 @@
   .activityCard {
     border-radius: 16px;
     margin-bottom: 12px;
+    height: auto; /* Trên mobile có thể để tự động cao */
+    max-height: 400px;
   }
 }

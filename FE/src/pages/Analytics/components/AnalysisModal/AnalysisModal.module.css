@@ -1,6 +1,77 @@
+/* --- MODAL CONTAINER --- */
+/* Class này cần được gắn vào Modal */
+.analysisModal :global(.ant-modal-content) {
+  border-radius: 16px; /* Bo góc mềm mại */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.analysisModal :global(.ant-modal-header) {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 20px 24px;
+}
+
+.analysisModal :global(.ant-modal-title) {
+  color: #059669; /* Xanh ngọc chủ đạo */
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.analysisModal :global(.ant-modal-body) {
+  padding: 24px 32px;
+  background-color: #fdfdfd;
+}
+
+/* --- LOADER --- */
 .loadingContainer {
-  min-height: 300px;
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 400px;
+  color: #059669;
+}
+
+/* --- TIÊU ĐỀ SECTION --- */
+/* Dùng cho "Thống kê điểm yếu" */
+.sectionTitle {
+  color: #111827 !important;
+  font-size: 18px !important;
+  margin-bottom: 24px !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700 !important;
+}
+
+/* Đường gạch xanh nhỏ bên cạnh tiêu đề */
+.sectionTitle::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 24px;
+  background: linear-gradient(180deg, #059669 0%, #34d399 100%);
+  border-radius: 4px;
+}
+
+/* --- CỘT PHÂN CÁCH (DIVIDER COL) --- */
+.dividerCol {
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* Kéo dãn chiều cao */
+}
+
+/* Chỉnh màu đường kẻ phân cách */
+.dividerCol :global(.ant-divider-vertical) {
+  height: auto; /* Tự động theo chiều cao cha */
+  min-height: 300px; /* Đảm bảo độ cao tối thiểu */
+  border-color: #e2e8f0;
+  background-color: #e2e8f0;
+  width: 1px;
+}
+
+/* Responsive: Ẩn đường kẻ dọc trên mobile */
+@media (max-width: 992px) {
+  .dividerCol {
+    display: none;
+  }
 }

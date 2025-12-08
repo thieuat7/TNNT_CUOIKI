@@ -46,7 +46,7 @@ export const SubjectList: React.FC<SubjectListProps> = ({
       dataIndex: 'id', // 👈 Cập nhật: idMonHoc -> id
       key: 'id',
       width: 120,
-      render: (text) => <Tag color="blue">{text}</Tag>
+      render: (text) => <Tag color="green">{text}</Tag>
     },
     {
       title: 'Tên môn học',
@@ -66,7 +66,7 @@ export const SubjectList: React.FC<SubjectListProps> = ({
       key: 'chapterCount',
       align: 'center',
       width: 110,
-      render: (num) => <Tag>{num ?? 0}</Tag> // Fallback 0 nếu null
+      render: (num) => <Tag color="cyan">{num ?? 0}</Tag> // Fallback 0 nếu null
     },
     {
       title: 'Số bài học',
@@ -74,7 +74,7 @@ export const SubjectList: React.FC<SubjectListProps> = ({
       key: 'lessonCount',
       align: 'center',
       width: 110,
-      render: (num) => <Tag color="green">{num ?? 0}</Tag>
+      render: (num) => <Tag color="blue">{num ?? 0}</Tag>
     },
     {
       title: 'Thao tác',
